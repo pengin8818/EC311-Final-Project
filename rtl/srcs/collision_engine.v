@@ -28,10 +28,10 @@
 //
 // Particle-particle collision (radius R = 8 pixels). Two particles bounce if they overlap
 // and are moving toward each other:
-//   (x2-x1)^2 + (y2-y1)^2 <= (2R)^2                  overlapping
+//   (x2-x1)^2 + (y2-y1)^2 <= (2R)^2                  overlapping since squared distance is less than squared radius
 //   (vx2-vx1)(x2-x1) + (vy2-vy1)(y2-y1) < 0          moving toward each other
 // Equal mass elastic bounce:
-//   vx1' = vx1 + [(vx2-vx1)(x2-x1) + (vy2-vy1)(y2-y1)](x2-x1) / (2R)^2
+//   vx1' = vx1 + [(vx2-vx1)(x2-x1) + (vy2-vy1)(y2-y1)](x2-x1) / (2R)^2 
 //   vy1' = vy1 + [(vx2-vx1)(x2-x1) + (vy2-vy1)(y2-y1)](y2-y1) / (2R)^2
 //   vx2' = vx2 - [same](x2-x1) / (2R)^2
 //   vy2' = vy2 - [same](y2-y1) / (2R)^2
