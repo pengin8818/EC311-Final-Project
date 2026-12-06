@@ -367,12 +367,12 @@ module collision_engine (
   wire        [33:0] engine_edge_inverse_length_squared = edge_inverse_length_squared[engine_edge_index];
   wire signed [23:0] engine_edge_contact_term           = {1'b0, edge_contact_term[engine_edge_index]};
 
-  //---------------- edge hit test (spec cross products, one edge per clock) ----------------
-  wire signed [21:0] offset_x         = $signed({2'b0, moving_x}) - $signed({2'b0, engine_edge_start_x, 10'b0});  //X - A (10'b0 = the fraction bits)
+  //edge hit test (cross products, one edge per clock)
+  wire signed [21:0] offset_x = $signed({2'b0, moving_x}) - $signed({2'b0, engine_edge_start_x, 10'b0});  //X - A (10'b0 = the fraction bits)
   wire signed [21:0] offset_y_flipped = $signed({3'b0, engine_edge_start_y, 10'b0}) - $signed({2'b0, moving_y});  //B - Y
-  wire signed [31:0] velocity_across  = engine_edge_delta_x * working_velocity_y - engine_edge_delta_y * working_velocity_x; //P*Vy - Q*Vx
-  wire signed [33:0] distance_term    = engine_edge_delta_y * offset_x + engine_edge_delta_x * offset_y_flipped;          //Q(X-A) + P(B-Y)
-  wire signed [42:0] crossing_term    = working_velocity_y * offset_x + working_velocity_x * offset_y_flipped;            //Vy(X-A) + Vx(B-Y)
+  wire signed [31:0] velocity_across = engine_edge_delta_x * working_velocity_y - engine_edge_delta_y * working_velocity_x; //P*Vy - Q*Vx
+  wire signed [33:0] distance_term = engine_edge_delta_y * offset_x + engine_edge_delta_x * offset_y_flipped;          //Q(X-A) + P(B-Y)
+  wire signed [42:0] crossing_term = working_velocity_y * offset_x + working_velocity_x * offset_y_flipped;            //Vy(X-A) + Vx(B-Y)
   wire signed [33:0] along_edge_term  = engine_edge_delta_x * offset_x - engine_edge_delta_y * offset_y_flipped;          //P(X-A) + Q(Y-B): where along the edge
   wire signed [42:0] velocity_across_wide = velocity_across <<< FRACTION_BITS;   //crossing_term has 20 fraction bits, so line up velocity_across with it
 
@@ -421,50 +421,75 @@ module collision_engine (
   // ===========================================================================
   wire comparing_pair = physics_running && !move_pass && (other_particle_index < current_particle_index);
 
-  wire signed [20:0] difference_x          = $signed({1'b0, x2}) - $signed({1'b0, x1});   //x2 - x1
-  wire signed [20:0] difference_y          = $signed({1'b0, y2}) - $signed({1'b0, y1});   //y2 - y1
+  wire signed [20:0] difference_x = $signed({1'b0, x2}) - $signed({1'b0, x1});   //x2 - x1
+  wire signed [20:0] difference_y = $signed({1'b0, y2}) - $signed({1'b0, y1});   //y2 - y1
   wire signed [20:0] velocity_difference_x = vx2 - vx1;                                   //vx2 - vx1
   wire signed [20:0] velocity_difference_y = vy2 - vy1;                                   //vy2 - vy1
-  //only pairs within 16 pixels on both axes can overlap, and then the differences fit in 16 bits
+  //only pairs within 16 pixels on both axes can overlap, thus the difference fits within 16 bits
   wire               close_together = (difference_x >= -CONTACT_DISTANCE) && (difference_x <= CONTACT_DISTANCE)
-                                   && (difference_y >= -CONTACT_DISTANCE) && (difference_y <= CONTACT_DISTANCE);
-  wire signed [15:0] close_difference_x = difference_x[15:0];
-  wire signed [15:0] close_difference_y = difference_y[15:0];
-  wire signed [30:0] distance_squared   = close_difference_x * close_difference_x + close_difference_y * close_difference_y;
-  wire signed [37:0] closing_speed      = velocity_difference_x * close_difference_x + velocity_difference_y * close_difference_y; //(v2-v1).(p2-p1)
-  wire signed [53:0] impulse_x_full     = closing_speed * close_difference_x;
-  wire signed [53:0] impulse_y_full     = closing_speed * close_difference_y;
-  wire signed [53:0] impulse_x          = impulse_x_full >>> (DIAMETER_SQUARED_SHIFT + 2*FRACTION_BITS);  //divide by (2R)^2
-  wire signed [53:0] impulse_y          = impulse_y_full >>> (DIAMETER_SQUARED_SHIFT + 2*FRACTION_BITS);
-  wire        [25:0] pair_hit_size      = magnitude(impulse_x[24:0]) + magnitude(impulse_y[24:0]); //|dvx| + |dvy|
+                                   && (difference_y >= -CONTACT_DISTANCE) && (difference_y <= CONTACT_DISTANCE); //CONTACT_DISTANCE is a bounding box check
+  wire signed [15:0] close_difference_x = difference_x[15:0]; //when particles are within collision threshold, they are 'close'
+  wire signed [15:0] close_difference_y = difference_y[15:0]; //this saves bit width since we know the range of this value
+  wire signed [30:0] distance_squared = close_difference_x * close_difference_x + close_difference_y * close_difference_y;
+  wire signed [37:0] closing_speed = velocity_difference_x * close_difference_x + velocity_difference_y * close_difference_y; //(v2-v1).(p2-p1), performs the dot product
+  wire signed [53:0] impulse_x_full = closing_speed * close_difference_x;
+  wire signed [53:0] impulse_y_full = closing_speed * close_difference_y; //CODE HIGHLIGHT: We can do a bitshift bc R^2 is a power of 2
+  wire signed [53:0] impulse_x = impulse_x_full >>> (DIAMETER_SQUARED_SHIFT + 2*FRACTION_BITS);  //divide by (2R)^2, which is a power of 2
+  wire signed [53:0] impulse_y = impulse_y_full >>> (DIAMETER_SQUARED_SHIFT + 2*FRACTION_BITS);
+  wire        [25:0] pair_hit_size = magnitude(impulse_x[24:0]) + magnitude(impulse_y[24:0]); //|dvx| + |dvy|
 
   wire particles_collide = comparing_pair && active1 && active2 && close_together
                         && (distance_squared <= CONTACT_DISTANCE * CONTACT_DISTANCE)  //overlapping
-                        && (closing_speed < 0);                                       //moving toward each other
+                        && (closing_speed < 0);                                       //moving toward each other when dot product is negative
   wire signed [19:0] new_vx1 = saturate_20_bits(vx1 + impulse_x);
   wire signed [19:0] new_vy1 = saturate_20_bits(vy1 + impulse_y);
   wire signed [19:0] new_vx2 = saturate_20_bits(vx2 - impulse_x);
   wire signed [19:0] new_vy2 = saturate_20_bits(vy2 - impulse_y);
+
+  /*
+  For reference, the python code is as follows:
+
+  def repulse2(data1, data2, radius):
+    x1 = data1[2]
+    y1 = data1[3]
+    x2 = data2[2]
+    y2 = data2[3]
+    Vx1 = data1[4]
+    Vy1 = data1[5]
+    Vx2 = data2[4]
+    Vy2 = data2[5]
+
+    dist_sqrd = (x2 - x1) ** 2 + (y2-y1) ** 2
+    dot_prod = (Vx2 - Vx1)*(x2 - x1) + (Vy2 - Vy1)*(y2-y1)
+    r_sqr = radius ** 2
+    if dot_prod < 0 and dist_sqrd < r_sqr:
+        data1[4] += (x2 - x1) * dot_prod / r_sqr
+        data1[5] += (y2 - y1) * dot_prod / r_sqr
+        data2[4] -= (x2 - x1) * dot_prod / r_sqr
+        data2[5] -= (y2 - y1) * dot_prod / r_sqr
+  */
+
+
 
   // ===========================================================================
   // particle memory ports: four reads and ONE write
   // (distributed ram has one write port. if particle_data were written from several places,
   //  vivado would build it out of flip flops and huge multiplexers instead)
   // ===========================================================================
-  wire [7:0]  question_read_address = (physics_running && !move_pass) ? current_particle_index + 8'd1 : 8'd0;
+  wire [7:0]  question_read_address = (physics_running && !move_pass) ? current_particle_index + 8'd1 : 8'd0; //if we are substepping, iterate forward
   wire [94:0] question_read_data    = particle_data[question_read_address];   //next particle_in_question
   wire [7:0]  other_read_address    = comparing_pair ? other_particle_index + 8'd1 : 8'd0;
   wire [94:0] other_read_data       = particle_data[other_read_address];      //next other_particle
   //(the other two reads are moving_particle and particle_read_data, above)
 
   wire adding_spawned_particle = !physics_running && !clearing && !reset_everything && spawn_waiting && !start_frame
-                                 && (next_empty_slot <= LAST_PARTICLE_INDEX);
+                                 && (next_empty_slot <= LAST_PARTICLE_INDEX); //adds a new particle if we are idle and not clearing the screen
 
   reg        write_enable;
   reg [7:0]  write_address;
   reg [94:0] write_data;
   always @(*) begin
-    write_enable  = 1'b0;
+    write_enable  = 1'b0; //we cannot write to any currently active particles
     write_address = 8'd0;
     write_data    = 95'b0;
     if (clearing) begin                                   //reset: empty this slot
@@ -477,14 +502,15 @@ module collision_engine (
                        {{9{spawn_velocity_x_table[next_empty_slot[7:0]][10]}}, spawn_velocity_x_table[next_empty_slot[7:0]]},
                        {{9{spawn_velocity_y_table[next_empty_slot[7:0]][10]}}, spawn_velocity_y_table[next_empty_slot[7:0]]},
                        DEFAULT_RESTITUTION, spawn_color_table[next_empty_slot[7:0]]};
+                       //The above code spawns in particles with data pre-selected from a prebuilt data table
     end else if (physics_running && move_pass && !move_loading && !move_checking && !move_reflecting) begin //move pass: save the moved particle
-      write_enable  = 1'b1;
+      write_enable  = 1'b1; //we can write to current active particles
       write_address = move_index;
       write_data    = moved_particle;
     end else if (particles_collide) begin                 //collision: save the other particle's new velocity
       write_enable  = 1'b1;
       write_address = other_particle_index;
-      write_data    = {other_particle[94:54], new_vx2, new_vy2, other_particle[13:0]};
+      write_data    = {other_particle[94:54], new_vx2, new_vy2, other_particle[13:0]}; //apply the repulsion force from earlier
     end else if (physics_running && !move_pass && !comparing_pair) begin //end of a row: save particle_in_question
       write_enable  = 1'b1;
       write_address = current_particle_index;
