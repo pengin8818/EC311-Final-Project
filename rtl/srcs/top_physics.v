@@ -31,7 +31,10 @@ module top (
     output wire [3:0] VGA_G,
     output wire [3:0] VGA_B,
     output wire VGA_HS,               //horizontal sync
-    output wire VGA_VS                //vertical sync
+    output wire VGA_VS,                //vertical sync
+    // audio
+    output wire AUD_PWM,
+    output wire AUD_SD
 );
     localparam signed [19:0] GRAVITY = 20'sd8;   //added to vy every substep: ~450 pixels/s^2 at 4 substeps, 60 fps
     localparam PHYSICS_PERIOD = 416667;          //25 MHz / 60 = clocks between physics frames
@@ -191,4 +194,36 @@ module top (
         .edge_count(edge_count), .edge_read_index(edge_read_index), .edge_read_data(edge_read_data),
         .collision_sound(collision_sound), .frame_done(physics_done)
     );
+    
+    // ---------------- audio side ----------------
+    wire pwm;
+
+    // synchronize reset into 25 MHz domain
+    reg [1:0] audio_reset_sync = 2'b11;
+    
+    always @(posedge clock_25mhz) begin
+        audio_reset_sync <= {
+            audio_reset_sync[0],
+            !reset_active_low
+        };
+    end
+    
+    wire audio_reset = audio_reset_sync[1] || reset_on;
+    
+    audio_engine #(
+        .NUM_MODES(5),
+        .MEM_FILE("modal_coeffs.mem"),
+        .OUTPUT_SHIFT(13)
+    ) audio (
+        .clk(clock_25mhz),
+        .rst(audio_reset),
+        .collision_sound(collision_sound),
+        .pwm(pwm)
+    );
+    
+    // open-drain physical audio output
+    assign AUD_PWM = pwm ? 1'bz : 1'b0;
+    
+    // enable onboard audio amplifier
+    assign AUD_SD = !audio_reset;
 endmodule
