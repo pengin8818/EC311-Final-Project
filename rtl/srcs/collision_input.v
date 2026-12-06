@@ -11,17 +11,10 @@ module collision_input (
     // pending excitation
     reg [7:0] pending;
 
-    // extra bit for overflow
-    wire [8:0] total;
     wire [7:0] limited;
 
-    assign total =
-        {1'b0, pending} +
-        {1'b0, collision_sound};
-
-    // saturating accumulator
-    assign limited =
-        total[8] ? 8'hFF : total[7:0];
+    // keep largest hit
+    assign limited = (collision_sound > pending) ? collision_sound : pending;
 
     always @(posedge clk) begin
         if (rst)

@@ -15,6 +15,7 @@ module audio_engine #(
 
     wire signed [23:0] x;
     wire signed [31:0] mix;
+    wire signed [31:0] mix_limited;
 
     wire busy;
     wire sample_valid;
@@ -53,13 +54,24 @@ module audio_engine #(
         .busy(busy)
     );
 
+    audio_limiter #(
+        .THRESHOLD(120 << OUTPUT_SHIFT)
+    ) limiter (
+        .clk(clk),
+        .rst(rst),
+        .sample(mix),
+        .sample_valid(sample_valid),
+        .limited(mix_limited),
+        .limited_valid()
+    );
+
     // PWM conversion
     pwm_audio #(
         .OUTPUT_SHIFT(OUTPUT_SHIFT)
     ) audio_out (
         .clk(clk),
         .rst(rst),
-        .sample(mix),
+        .sample(mix_limited),
         .pwm(pwm)
     );
 

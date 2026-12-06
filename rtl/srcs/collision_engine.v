@@ -87,7 +87,7 @@ module collision_engine (
   output reg  [6:0]  edge_count = 0,          //how many edges are active (0-64). edges 0 to edge_count-1 are active
   input  wire [5:0]  edge_read_index,         //read port for drawing the edges: which edge
   output wire [67:0] edge_read_data,          //that edge: {A, B, P, Q, x step per row}
-  output reg  [7:0]  collision_sound = 0,     //255 for 1 clock when something bounces, 0 otherwise. for the audio side
+  output reg  [7:0]  collision_sound = 0,     //hit strength input for audio engine
   output reg         frame_done      = 0      //1 clock pulse when all the substeps are finished
 );
 
@@ -118,6 +118,19 @@ module collision_engine (
       product           = velocity * $signed({1'b0, restitution});
       apply_restitution = product >>> FRACTION_BITS;
     end
+  endfunction
+  //---------for figuring out how loud a bounce is (collision_sound) ----------
+  localparam HIT_GATE  = 192;
+  localparam HIT_SHIFT = 3;
+
+  function [7:0] hit_strength;
+    input [25:0] size;
+    hit_strength = (size < HIT_GATE) ? 8'd0 : (size >= (256 << HIT_SHIFT)) ? 8'd255 : size[HIT_SHIFT +: 8];
+  endfunction
+
+  function [24:0] magnitude;
+    input signed [24:0] value;
+    magnitude = value[24] ? -value : value;
   endfunction
 
   // ===========================================================================
@@ -381,9 +394,12 @@ module collision_engine (
   //---------------- bounce off the hit edge: v' = v - 2 (v . normal) normal / |edge|^2, then * restitution ----------------
   reg  signed [31:0] reflect_velocity_across = 0;   //P*Vy - Q*Vx for the hit edge
   reg  signed [52:0] reflect_scaled          = 0;   //velocity_across * 2^16 / |edge|^2
+  reg         [25:0] edge_hit_size           = 0;   //|dvx| + |dvy| of edge bounce for collision_sound
   wire signed [66:0] velocity_across_times_inverse = reflect_velocity_across * $signed({1'b0, engine_edge_inverse_length_squared});
   wire signed [63:0] scaled_times_delta_y = reflect_scaled * engine_edge_delta_y;
   wire signed [63:0] scaled_times_delta_x = reflect_scaled * engine_edge_delta_x;
+  wire signed [63:0] reflect_change_x     = scaled_times_delta_y >>> 15;
+  wire signed [63:0] reflect_change_y     = scaled_times_delta_x >>> 15;
 
   //---------------- move: position after the bounce, then the screen edges ----------------
   wire signed [21:0] new_x = $signed({2'b0, moving_x}) + working_velocity_x;   //x + vx
@@ -420,6 +436,7 @@ module collision_engine (
   wire signed [53:0] impulse_y_full     = closing_speed * close_difference_y;
   wire signed [53:0] impulse_x          = impulse_x_full >>> (DIAMETER_SQUARED_SHIFT + 2*FRACTION_BITS);  //divide by (2R)^2
   wire signed [53:0] impulse_y          = impulse_y_full >>> (DIAMETER_SQUARED_SHIFT + 2*FRACTION_BITS);
+  wire        [25:0] pair_hit_size      = magnitude(impulse_x[24:0]) + magnitude(impulse_y[24:0]); //|dvx| + |dvy|
 
   wire particles_collide = comparing_pair && active1 && active2 && close_together
                         && (distance_squared <= CONTACT_DISTANCE * CONTACT_DISTANCE)  //overlapping
@@ -554,11 +571,12 @@ module collision_engine (
       end else if (reflect_step == 2) begin
         working_velocity_x <= saturate_20_bits(working_velocity_x + (scaled_times_delta_y >>> 15)); //vx + 2 (v.normal) Q / |edge|^2
         working_velocity_y <= saturate_20_bits(working_velocity_y - (scaled_times_delta_x >>> 15)); //vy - 2 (v.normal) P / |edge|^2
+        edge_hit_size      <= magnitude(reflect_change_x[24:0]) + magnitude(reflect_change_y[24:0]); //size of bounce
       end else begin
         working_velocity_x <= apply_restitution(working_velocity_x, moving_restitution);
         working_velocity_y <= apply_restitution(working_velocity_y, moving_restitution);
         move_reflecting    <= 1'b0;
-        collision_sound    <= 8'd255;
+        collision_sound    <= hit_strength(edge_hit_size); //0 if only resting on the edge
       end
 
     end else if (move_pass) begin //move pass: move the particle (the write port saves it)
@@ -583,7 +601,7 @@ module collision_engine (
         if (particles_collide) begin                 //(the write port saves the other particle)
           particle_in_question[53:34] <= new_vx1;
           particle_in_question[33:14] <= new_vy1;
-          collision_sound <= 8'd255;
+          collision_sound <= hit_strength(pair_hit_size); //0 if they were only resting on each other
         end
 
       end else begin //done with this particle (the write port saves it), move to the next one

@@ -13,8 +13,8 @@ module pwm_audio #(
 
     wire signed [31:0] scaled;
 
-    // scale 20 frac bits to PWM amplitude
-    assign scaled = sample >>> OUTPUT_SHIFT;
+    // scale frac bits to PWM amplitude
+    assign scaled = (sample + (32'sd1 <<< (OUTPUT_SHIFT - 1))) >>> OUTPUT_SHIFT;
 
     // saturate & convert signed to unsigned
     always @(*) begin
