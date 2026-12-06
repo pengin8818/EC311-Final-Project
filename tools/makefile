@@ -14,4 +14,10 @@ endif
 all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+# $(MEM): $(TARGET) $(CSV)
+# 	./$(TARGET) $(CSV) $(MEM)
+
+clean:
+	rm -f $(TARGET)
