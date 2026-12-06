@@ -1,20 +1,17 @@
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -O2
+CXXFLAGS = -std=c++17 -O2 -Wall -Wextra
 
-SRC = generate_modal_coeffs.cpp
-TARGET = cgen
-CSV = ../data/mode_presets.csv
-MEM = ../data/modal_coeffs.mem
+SRC = tools/generate_modal_coeffs.cpp
 
-.PHONY: all clean
+ifeq ($(OS),Windows_NT)
+    TARGET = cgen.exe
+else
+    TARGET = cgen
+endif
 
-all: $(MEM)
+.PHONY: all
+
+all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CXX) $(CXXFLAGS) $< -o $@
-
-$(MEM): $(TARGET) $(CSV)
-	./$(TARGET) $(CSV) $(MEM)
-
-clean:
-	rm -f $(TARGET)
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
