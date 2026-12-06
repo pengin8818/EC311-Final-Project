@@ -1,5 +1,5 @@
 module audio_engine #(
-    parameter NUM_MODES = 8,
+    parameter NUM_MODES = 5,
     parameter MEM_FILE = "modal_coeffs.mem",
     parameter OUTPUT_SHIFT = 13
 )(

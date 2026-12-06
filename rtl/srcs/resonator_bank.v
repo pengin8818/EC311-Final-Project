@@ -1,5 +1,5 @@
 module resonator_bank #(
-    parameter NUM_MODES = 8,
+    parameter NUM_MODES = 5,
     parameter MEM_FILE = "modal_coeffs.mem",
     parameter ADDR_WIDTH =
         (NUM_MODES <= 1) ? 1 : $clog2(NUM_MODES)
