@@ -3,3 +3,6 @@ cgen
 cgen.exe
 slprj/
 *.slxc
+.DS_Store
+__MACOSX/
+._*

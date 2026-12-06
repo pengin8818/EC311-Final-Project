@@ -1,4 +1,3 @@
-
 function setup_audio(filename, pattern)
 
     if nargin < 2
