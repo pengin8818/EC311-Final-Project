@@ -48,14 +48,15 @@ std::uint64_t pack_coeffs(const Coeffs& coeffs);
 void write_coeffs(const Coeffs& coeffs, std::ostream& os);
 
 int main(int argc, char *argv[]) {
-    const std::string ifile_path = (argc > 1) ? argv[1] : "data/mode_presets.csv";
-    const std::string ofile_path = (argc > 2) ? argv[2] : "data/modal_coeffs.mem";
+    const std::string ifile_path = (argc > 1) ? argv[1] : "data/presets/mode_presets.csv";
+    const std::string ofile_path = (argc > 2) ? argv[2] : "data/mem/modal_coeffs.mem";
 
     std::vector<Mode> modes;
 
     std::ifstream ifile(ifile_path);
     if (!ifile) {
-        // throw error
+        std::cerr << "Cannot open input file: " << ifile_path << '\n';
+        return 1;
     }
 
     std::string line;
@@ -75,7 +76,8 @@ int main(int argc, char *argv[]) {
     }
     std::ofstream ofile(ofile_path);
     if (!ofile) {
-        // throw error
+        std::cerr << "Cannot open output file: " << ofile_path << '\n';
+        return 1;
     }
     for (const Mode& m : modes) {
         write_coeffs(generate_coeffs(m), ofile);
