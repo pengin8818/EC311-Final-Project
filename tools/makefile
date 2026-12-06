@@ -13,8 +13,8 @@ all: $(MEM)
 $(TARGET): $(SRC)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-$(MEM): $(TARGET) $(CSV)
-	./$(TARGET) $(CSV) $(MEM)
+# $(MEM): $(TARGET) $(CSV)
+# 	./$(TARGET) $(CSV) $(MEM)
 
 clean:
 	rm -f $(TARGET)
