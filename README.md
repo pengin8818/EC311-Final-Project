@@ -1,3 +1,4 @@
+
 # EC311-Final-Project
 
 ## 1. Project Outline
@@ -81,21 +82,21 @@ We also don't really need to know which edge is the closest to our collision. Wi
 Next, the reflection operation:
 
 - We know the following values of the edge: `sqr_dif`, `2PQ`, and `inv_sqr_mag`, since they are computed on the creation of an edge.
-- We compute $V_x \cdot \mathrm{sqr}_{\mathrm{dif}}$ and $V_y \cdot \mathrm{sqr}_{\mathrm{dif}}$, each with a signed $31.10$ bit width.
+- We compute $V_x \cdot \frac{1}{P^2+Q^2}$ and $V_y \cdot \frac{1}{P^2+Q^2}$, each with a signed $31.10$ bit width.
 - We compute $2PQ \cdot V_y$ and $2PQ \cdot V_x$, each with a signed $32.10$ bit width.
 - We then compute the two sums:
 
 $$
 \begin{aligned}
-A &= V_x \cdot \mathrm{sqr}_{\mathrm{dif}} + V_y \cdot 2PQ \\
-B &= 2PQ \cdot V_x - V_y \cdot \mathrm{sqr}_{\mathrm{dif}}
+A &= V_x \cdot \frac{1}{P^2+Q^2} + V_y \cdot 2PQ \\
+B &= 2PQ \cdot V_x - V_y \cdot \frac{1}{P^2+Q^2}
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-A &= V_x \cdot \texttt{sqr\_dif} + V_y \cdot 2PQ \\
-B &= 2PQ \cdot V_x - V_y \cdot \texttt{sqr\_dif}
+A &= V_x \cdot \frac{1}{P^2+Q^2} + V_y \cdot 2PQ \\
+B &= 2PQ \cdot V_x - V_y \cdot \frac{1}{P^2+Q^2}
 \end{aligned}
 $$
 
