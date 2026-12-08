@@ -101,13 +101,17 @@ module resonator_bank #(
     // shared accumulator
     reg signed [43:0] acc; // c1y1+c2y2+gx
 
-    // fixed-point rounding and rescaling after multiplication
+    // fixed-point rounding and rescaling
+    // MAC result Q8.36->Q24.20
     wire signed [43:0] scaled;
     // scaled = round(acc/2^16)
+    // 36->20 bits
     assign scaled =
-        (acc + ((acc < 0) ? 44'sd32767 : 44'sd32768)) >>> 16;
+        (acc + ((acc < 0) ?
+        44'sd32767 : 44'sd32768)) >>> 16;
 
-    // saturation
+    // saturate/narrow
+    // Q24.20->Q4.20
     reg signed [23:0] y_next;
 
     always @(*) begin
