@@ -1,0 +1,12 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"../../../../rtl/srcs/collision_engine.v" \
+"../../../../rtl/srcs/seq_div.v" \
+"../../../../rtl/srcs/seq_sqrt.v" \
+"../../../../rtl/sim/tb_single_particle.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

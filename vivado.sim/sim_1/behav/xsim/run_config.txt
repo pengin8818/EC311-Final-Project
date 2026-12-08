@@ -1,0 +1,10 @@
+frames=200
+substeps_per_frame=4
+gravity_raw_per_substep=8
+restitution_raw=922
+radius_px=8
+x0_raw=174080
+y0_raw=40960
+vx0_raw=307
+vy0_raw=0
+num_edges=3

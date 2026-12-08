@@ -1,0 +1,7 @@
+Time resolution is 1 ps
+substep 195: event 1 (edge 0)
+substep 384: event 1 (edge 1)
+substep 767: event 1 (edge 0)
+Done: 200 frames, 800 substeps logged to particle_trace.csv
+$finish called at time : 1069165760 ns : File "C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/sim/tb_single_particle.v" Line 226
+INFO: xsimkernel Simulation Memory Usage: 19008 KB (Peak: 19008 KB), Simulation CPU Usage: 54546 ms
