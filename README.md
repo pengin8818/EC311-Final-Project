@@ -1,5 +1,14 @@
 
-# EC311-Final-Project
+# EC311-Final-Project: FPGA Particle and Audio Simulation
+#### Team Members: Austin Yu, Evelyn Yao, Tyler Kristjansen
+### Demo Video Link: https://youtu.be/S-ExfB6pqZc
+
+## Project Overview
+
+In this project, we are creating a simple particle simulation with reactive audio on an FPGA board using Verilog. The user will be able to use the up/down/left/right push buttons to move a cursor on the screen, which is displayed through the VGA output. Pressing the center button of the 5 push buttons will define the start pixel of an edge, and pressing again after moving the cursor will complete an edge. Particles begin spawning at the location of the cursor when the first switch is lifted up. Particles collide with created edges and the boundaries of the screen and bounce. When particles make contact with other particles and edges, they produce sound effects based on how hard they hit the other object, which can be heard on the mono audio output.
+
+## How to run the project
+Add all of the verilog files from the RTL folder into a Vivado project as sources, as well as all of the data files with .mem file suffix. The latter are required to be loaded in order for the audio simulation to work properly. The top.xdc file needs to be selected as the constraints file.
 
 ## 1. Project Outline
 
