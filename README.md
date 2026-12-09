@@ -165,3 +165,14 @@ V_1' &= V_1 + \frac{1}{r}\,(V_2 - V_1) \cdot (\text{Position}_2 - \text{Position
 V_2' &= V_2 - \frac{1}{r}\,(V_2 - V_1) \cdot (\text{Position}_2 - \text{Position}_1)
 \end{aligned}
 $$
+
+
+### AI Disclosure:
+AI assistance was used in the following areas:
+- Validation of fixed point math
+- Transferring our Python golden model to a verilog implementation
+- Bug fixes in Python and Verilog
+- Helping with testbench writing
+- Audio limiter and Pulse width modulation implementation
+
+All mathematical derivations, IP core/hardware research, physical model research, and architecture was ultimately performed by humans.
