@@ -10,7 +10,7 @@ In this project, we are creating a simple particle simulation with reactive audi
 ## How to run the project
 Add all of the verilog files from the RTL folder into a Vivado project as sources, as well as all of the data files with .mem file suffix. The latter are required to be loaded in order for the audio simulation to work properly. The top.xdc file needs to be selected as the constraints file.
 
-## 1. Project Outline
+## Project Outline
 
 * **FPGA Type:** Artix-7 FPGA Development Board
 * **Project Summary:** In this project, we are creating a simple particle simulation with reactive audio on an FPGA board using Verilog. The user will be able to use the up/down/left/right push buttons to move a cursor on the screen, which is displayed through the VGA output. Pressing the center button of the 5 push buttons will define the start pixel of an edge, and pressing again after moving the cursor will complete an edge. Particles begin spawning at the location of the cursor when the first switch is lifted up. Particles collide with created edges and the boundaries of the screen and bounce. Particles can also collide with one another.
@@ -18,9 +18,45 @@ Add all of the verilog files from the RTL folder into a Vivado project as source
 * **Maximum Number of Particles:** $256\text{–}512$
 * **Maximum Number of Edges:** $64$
 
+## Files
+
+- top_physics.v (module top): the top level. Handles the board pins, the clock divider, button and switch handling, the cursor, edge placement, the 
+- particle spawn timer, and the 60 Hz physics frame timer. Instantiates every other module.
+- collision_engine.v (module collision_engine): the physics. Owns the particle and edge memories, runs the substeps, and exposes the read ports used for drawing.
+- seq_div.v (module seq_div): a slow sequential divider. Only used when an edge is added, so its speed does not matter.
+- seq_sqrt.v (module seq_sqrt): a slow sequential square root. Only used when an edge is added, to find the edge length.
+- renderer.v (module renderer): builds each screen row from the engine's particles and edges, ahead of the VGA timing.
+- vga_ball.v (module vga_ball): 640x480 at 60 Hz VGA timing and output. Requests rows from the renderer and draws the cursor.
+- debounce.v (module debounce): cleans up a push button. Provides a held level and a one-clock pressed pulse.
+- collision_input.v (module collision_input): the input stage of the audio path. Holds the strongest collision strength seen between audio samples and converts it to a signed value.
+- audio_engine and the .mem files: the audio synthesis that turns collision strength into sound and drives the PWM output. It loads its coefficients from the .mem data files, which is why they must be added to the Vivado project.
 ---
 
-## 2. Data Structures and Bitwidths
+## Physics Optimization Tricks
+
+**Division Avoidance**: During the collision algorithm, the t1 parameter is never divided during comparisons.
+- During raycast collisions, the particle's velocity is used to build a ray. The particle is assumed to travel the length of the ray in between the current and subsequent frame.
+- To check if the ray collides with an edge, both the edge and the ray are parametrized by values t1 and t2, and if the values are within 0 and 1, the ray must intersect. More details on this implementation are in the math section.
+- In a more accurate simulation, the particle's position is changed on the next frame to the collision point, which requires a division operation. By avoiding this division operation here, we avoid long latency times and complex pipelining.
+
+**Naive Edge Detection**: During a collision loop over edges, only the last hit edge is considered.
+- This reduces the complexity of our verilog code, since the alternative requires storing the last hit edge's data in a register and holding it until an edge with a shorter collision distance is found.
+- Some edge cases, such as overlapping edges, can produce erratic results. But this is uncommon since particles move very slowly and their velocity rays are rarely long enough to intersect multiple edges.
+
+**Bit Shifting for Division**: For particle on particle collisions, dividing by their radius is a simple bit shift since radius is a power of 2.
+- This operation has extremely low latency.
+
+**Handshake Check**: Particle on particle collisions follow a handshake check principle. $O(\frac{n(n-1)}{2})$
+- Each particle compares itself with all previous particles in the particle RAM that have their active bits switched on.
+
+**Minimum Bit Widths**: All data stored in particle RAM and edge RAM has minimum bit width for the given necessary specifications.
+- More details follow.
+
+**Bounding Box Collision Checks**: Checking the bounding boxes of particles instead of their true distances to avoid square roots.
+- This is utilized to do a quick and dirty collision check between colliding particles, as opposed to using true circular distance to figure out if the particles are colliding.
+
+
+## Data Structures and Bitwidths
 
 ### Particles
 * **Active:** $1\text{ bit}$  *Note: particles exist preallocated, only reacting to simulation when `active == 1`.*
@@ -51,7 +87,7 @@ The $3$ extra values stored in each edge data structure are helpful in reducing 
 
 ---
 
-## 3. Edge Collision Math & Bitwidths
+## Edge Collision Math & Bitwidths
 
 To compute if a particle has made a collision with an edge, the following operations must be computed with the following bit widths:
 
@@ -76,7 +112,7 @@ We will need to store the data of the hit edge and the computed values above, an
 
 ---
 
-## 4. Reflection & Screen Boundary Handling
+## Reflection & Screen Boundary Handling
 
 Once a particle has found the closest edge that it can collide with on the next physics time step, we need to compute the reflection operation that the particle’s velocity vector will undergo.
 
@@ -115,7 +151,7 @@ We also simultaneously need to make sure that particles do not go out of bounds 
 
 ---
 
-## 5. Particle Spawning, Reset & Edge Creation
+## Particle Spawning, Reset & Edge Creation
 
 In order to simplify the process of spawning particles into the RAM on the FPGA, we can keep a fixed-size array of particles in storage, but maybe have a single bit at the start of each data structure that defines whether it is spawned in currently, called "active". If the active bit is $1$, the particle is updated on screen and is checked for collisions. If not, the particle is not displayed to the VGA and lies dormant without updating. Particles have a randomized color in RAM that is permanent.
 
@@ -125,7 +161,7 @@ Whenever a reset switch is triggered, all particles and edges are set to inactiv
 
 ---
 
-## 6. Memory Allocation & Frame Loop
+## Memory Allocation & Frame Loop
 
 Both particles and edges have pre-allocated BRAM blocks assigned to them: $256$ particles and $64$ edges. Particles and edges are initially inactive.
 
@@ -143,7 +179,7 @@ All particles that didn't collide have their positions updated based entirely on
 
 ---
 
-## 7. Particle-to-Particle Collisions
+## Particle-to-Particle Collisions
 
 Particles collide using a fast algorithm that takes the dot product between the difference in velocities and the difference in positions. A negative result indicates that the particles are moving towards each other.
 
