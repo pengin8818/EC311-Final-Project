@@ -1,12 +1,11 @@
 ## How to use the audio tools in this project
 The audio in this project uses a hex
 file storing coefficients.
-We have included a tool that simply computes
+Included is a C++ program that simply computes
 the coefficients from the sound parameters
 formatted in a csv file. Find csv presets
-in [data/presets](data/presets/).
-This is only needed if you wanted to change
-the default sound. If you have the modal_coeffs.mem
+in [data/presets](data/presets/).  
+The tool below is only needed if you wanted to change the default sound. If you have the modal_coeffs.mem
 file in Vivado you are good to go.
 
 #### cgen - turn raw data into hex for Vivado
@@ -26,6 +25,7 @@ NOTE: The csv file must have 5 rows of data as the
 number of modes is hardcoded to 5
 
 #### Using the MATLAB model
+This is for using the Simulink reference model.
 1. Use setup_audio.m to generate values for Simulink  
     Type in Command Window: ```setup_audio <filename> <pattern>```  
     - filename should be the name of the .mem file

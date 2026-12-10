@@ -5,10 +5,37 @@
 
 ## Project Overview
 
-In this project, we are creating a simple particle simulation with reactive audio on an FPGA board using Verilog. The user will be able to use the up/down/left/right push buttons to move a cursor on the screen, which is displayed through the VGA output. Pressing the center button of the 5 push buttons will define the start pixel of an edge, and pressing again after moving the cursor will complete an edge. Particles begin spawning at the location of the cursor when the first switch is lifted up. Particles collide with created edges and the boundaries of the screen and bounce. When particles make contact with other particles and edges, they produce sound effects based on how hard they hit the other object, which can be heard on the mono audio output. (See [audio](docs/audio.md) for additional documentation)
+In this project, we are creating a simple particle simulation with reactive audio on an FPGA board using Verilog. The user will be able to use the up/down/left/right push buttons to move a cursor on the screen, which is displayed through the VGA output. Pressing the center button of the 5 push buttons will define the start pixel of an edge, and pressing again after moving the cursor will complete an edge. Particles begin spawning at the location of the cursor when the first switch is lifted up. Particles collide with created edges and the boundaries of the screen and bounce. When particles make contact with other particles and edges, they produce sound effects based on how hard they hit the other object, which can be heard on the mono audio output. (See [audio](docs/audio.md))
 
-## How to run the project
-Add all of the verilog files from the RTL folder into a Vivado project as sources. Be sure to include the file in [data](data/mem/) titled "modal_coeffs.mem". The latter is required for the audio simulation as the code will search for a file with this title (see [docs/audio_tools](docs/audio_tools.md)). The top.xdc file needs to be selected as the constraints file.  
+## How to Run the Project
+
+### Hardware and Software Requirements
+
+- Digilent Nexys A7-100T FPGA development board
+- AMD Xilinx Vivado
+- VGA-compatible monitor and cable
+- Speaker or headphones connected to the board's audio output
+
+### FPGA Setup
+
+1. Create a new RTL project in Vivado targeting the Nexys A7-100T (`xc7a100tcsg324-1`).
+2. Add all Verilog design files from the `rtl/` directory as design sources.
+3. Add `data/mem/modal_coeffs.mem` as a memory initialization file. This file contains the precomputed coefficients required by the audio engine.
+4. Add `top.xdc` as a constraints file.
+5. Set `top` as the top-level design module.
+6. Run synthesis, implementation, and bitstream generation.
+7. Connect the FPGA board and program it through Vivado Hardware Manager.
+
+### Controls
+
+| Input | Function |
+|---|---|
+| Directional buttons | Move the cursor |
+| Center button (first press) | Set the starting point of an edge |
+| Center button (second press) | Set the endpoint of an edge |
+| Two center presses at the same position | Remove the most recently created edge |
+| SW0 | Enable continuous particle spawning |
+| SW1 | Reset particles and edges |
 
 ## Project Outline
 
@@ -245,3 +272,8 @@ AI assistance was used in the following areas:
 
 All mathematical derivations, IP core/hardware research, physical model research, and architecture was ultimately performed by humans.
 For audio, due to Vivado's waveform viewer being uninformative, sample data was exported to MATLAB to inspect audio.
+
+## Additional Documentation
+
+- [Audio Engine](docs/audio.md)
+- [Audio Tools](docs/audio_tools.md)
