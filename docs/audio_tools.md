@@ -9,6 +9,7 @@ The tool below is only needed if you wanted to change the default sound. If you 
 file in Vivado you are good to go.
 
 #### cgen - turn raw data into hex for Vivado
+In [tools](../tools/):  
 1. Run make to generate the cgen executable
 2. cgen usage: ```./cgen <input> <output>```
     - input: Path to input CSV file
@@ -25,7 +26,8 @@ NOTE: The csv file must have 5 rows of data as the
 number of modes is hardcoded to 5
 
 #### Using the MATLAB model
-This is for using the Simulink reference model.
+This is for using the Simulink reference model.  
+In [prototypes](../prototypes/):  
 1. Use setup_audio.m to generate values for Simulink  
     Type in Command Window: ```setup_audio <filename> <pattern>```  
     - filename should be the name of the .mem file
