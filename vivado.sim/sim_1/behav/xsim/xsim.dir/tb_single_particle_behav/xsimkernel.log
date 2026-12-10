@@ -2,3 +2,6 @@ Running: xsim.dir/tb_single_particle_behav/xsimk.exe -simmode gui -wdb tb_single
 Design successfully loaded
 Design Loading Memory Usage: 10060 KB (Peak: 10060 KB)
 Design Loading CPU Usage: 15 ms
+Simulation completed
+Simulation Memory Usage: 19028 KB (Peak: 19028 KB)
+Simulation CPU Usage: 1937 ms
