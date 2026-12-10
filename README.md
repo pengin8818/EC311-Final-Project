@@ -33,8 +33,23 @@ Add all of the verilog files from the RTL folder into a Vivado project as source
 
 ### Test Bench Files
 
-- 
+All three testbenches are simulation only. None of them prints a pass or fail result. They save output for inspection.
 
+- **physics_tb (whole design):** instantiates top with no button presses, releases reset after 100 ns, and turns the spawn switch on so particles spawn at the cursor, which stays at the center of the screen. It runs 30 frames (FRAMES). On every 25 MHz clock it captures the red VGA channel into a 640x480 image, and at each vertical sync it saves the frame as frame_N.pgm (every SAVE_EVERY frames). It also counts non-zero collision_sound outputs and prints the running total each frame. It tests that the pieces work together: clock divider, reset release, spawn timer, physics engine, renderer, VGA timing and sync, and that collisions produce collision_sound. Because no buttons are pressed, no edges are created, so only screen-border and particle-to-particle collisions are exercised.
+- **resonator_bank_tb** (audio synthesis): tests resonator_bank on its own, with 5 modes loaded from modal_coeffs.mem. It releases reset, feeds one unit-amplitude impulse, then feeds zeros for 24000 audio samples (0.5 seconds), following the busy and sample_valid handshake for every sample. Each output sample is written to audio_samples.csv, so the ringing and decay of the modes can be plotted and checked. A timeout stops the simulation if it never completes.
+- **tb_single_particle.v** (physics accuracy): tests collision_engine on its own with one particle bouncing off three edges, and logs its exact state every substep to a csv file for validation.
+
+## Module Hierarchy
+
+* `top`
+  * `debounce` (five copies: center, up, down, left, right)
+  * `vga_ball`
+  * `renderer`
+  * `collision_engine`
+    * `seq_div` (two copies: inverse edge length and edge x step)
+    * `seq_sqrt` (edge length)
+  * `audio_engine`
+ 
 ---
 
 ## Physics Optimization Tricks
@@ -208,12 +223,21 @@ V_2' &= V_2 - \frac{1}{r}\,(V_2 - V_1) \cdot (\text{Position}_2 - \text{Position
 $$
 
 
-### AI Disclosure:
+## AI Attribution:
 AI assistance was used in the following areas:
-- Validation of fixed point math
-- Transferring our Python golden model to a verilog implementation
-- Bug fixes in Python and Verilog
-- Helping with testbench writing
-- Audio limiter and Pulse width modulation implementation
+Validation of fixed point math:
+- During preliminary calculations, I used Claude to double check that my fixed point math was cascading through the mathematical formulas correctly, and that I was not adding or missing out on extra integer or fractional bits.
 
-All mathematical derivations, IP core/hardware research, physical model research, and architecture was ultimately performed by humans.
+Transferring our Python golden model to a verilog implementation:
+- Since the architecture of our project was extremely large, we utilized the Python golden model to inform our design decisions in Verilog. We fed large sections of handwritten Python code into LLMs to help us translate them into Verilog code that would work on board an FPGA. If we had more time for this project, we would have preferred to write everything by hand.
+
+Bug fixes in Python and Verilog
+- To help fix ambiguous errors in Vivado and Pycharm, we requested the help of LLMs, which could quickly point out typos and syntax errors.
+
+Helping with testbench writing
+- For the single particle test bench, we needed to run the simulation for hundreds of thousands of nano seconds, and write the output to a .csv file to then be translated into floating point values. To do this, AI was used to send the testbench output directly to a csv file, and it provided advice on how to extend the runtime of a vivado simulation.
+
+Audio limiter and Pulse width modulation implementation
+- AI was utilized to implement last minute features for pulse width modulation and audio limiting.
+
+All mathematical derivations, IP core/hardware research, physical model research, and architecture was ultimately designed or performed by humans.
