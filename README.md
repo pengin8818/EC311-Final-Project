@@ -5,10 +5,10 @@
 
 ## Project Overview
 
-In this project, we are creating a simple particle simulation with reactive audio on an FPGA board using Verilog. The user will be able to use the up/down/left/right push buttons to move a cursor on the screen, which is displayed through the VGA output. Pressing the center button of the 5 push buttons will define the start pixel of an edge, and pressing again after moving the cursor will complete an edge. Particles begin spawning at the location of the cursor when the first switch is lifted up. Particles collide with created edges and the boundaries of the screen and bounce. When particles make contact with other particles and edges, they produce sound effects based on how hard they hit the other object, which can be heard on the mono audio output.
+In this project, we are creating a simple particle simulation with reactive audio on an FPGA board using Verilog. The user will be able to use the up/down/left/right push buttons to move a cursor on the screen, which is displayed through the VGA output. Pressing the center button of the 5 push buttons will define the start pixel of an edge, and pressing again after moving the cursor will complete an edge. Particles begin spawning at the location of the cursor when the first switch is lifted up. Particles collide with created edges and the boundaries of the screen and bounce. When particles make contact with other particles and edges, they produce sound effects based on how hard they hit the other object, which can be heard on the mono audio output. (See [audio](docs/audio.md) for additional documentation)
 
 ## How to run the project
-Add all of the verilog files from the RTL folder into a Vivado project as sources, as well the data file titled "modal_coeffs.mem". The latter is required for the audio simulation as the code will search for a file with this title (see [docs/audio_tools](docs/audio_tools.md)). The top.xdc file needs to be selected as the constraints file.
+Add all of the verilog files from the RTL folder into a Vivado project as sources. Be sure to include the file in [data](data/mem/) titled "modal_coeffs.mem". The latter is required for the audio simulation as the code will search for a file with this title (see [docs/audio_tools](docs/audio_tools.md)). The top.xdc file needs to be selected as the constraints file.  
 
 ## Project Outline
 
@@ -20,16 +20,21 @@ Add all of the verilog files from the RTL folder into a Vivado project as source
 
 ## Files
 
-- top_physics.v (module top): the top level. Handles the board pins, the clock divider, button and switch handling, the cursor, edge placement, the 
-- particle spawn timer, and the 60 Hz physics frame timer. Instantiates every other module.
-- collision_engine.v (module collision_engine): the physics. Owns the particle and edge memories, runs the substeps, and exposes the read ports used for drawing.
-- seq_div.v (module seq_div): a slow sequential divider. Only used when an edge is added, so its speed does not matter.
-- seq_sqrt.v (module seq_sqrt): a slow sequential square root. Only used when an edge is added, to find the edge length.
-- renderer.v (module renderer): builds each screen row from the engine's particles and edges, ahead of the VGA timing.
-- vga_ball.v (module vga_ball): 640x480 at 60 Hz VGA timing and output. Requests rows from the renderer and draws the cursor.
-- debounce.v (module debounce): cleans up a push button. Provides a held level and a one-clock pressed pulse.
-- collision_input.v (module collision_input): the input stage of the audio path. Holds the strongest collision strength seen between audio samples and converts it to a signed value.
-- audio_engine.v (module audio_engine): top level module for the audio synthesis that turns collision strength into sound and drives the PWM output. It loads its coefficients from the .mem data files, which is why they must be added to the Vivado project.
+- ```top_physics.v``` (module top): the top level. Handles the board pins, the clock divider, button and switch handling, the cursor, edge placement, the particle spawn timer, and the 60 Hz physics frame timer. Instantiates every other module.
+- ```collision_engine.v``` (module collision_engine): the physics. Owns the particle and edge memories, runs the substeps, and exposes the read ports used for drawing.
+- ```seq_div.v``` (module seq_div): a slow sequential divider. Only used when an edge is added, so its speed does not matter.
+- ```seq_sqrt.v``` (module seq_sqrt): a slow sequential square root. Only used when an edge is added, to find the edge length.
+- ```renderer.v``` (module renderer): builds each screen row from the engine's particles and edges, ahead of the VGA timing.
+- ```vga_ball.v``` (module vga_ball): 640x480 at 60 Hz VGA timing and output. Requests rows from the renderer and draws the cursor.
+- ```debounce.v``` (module debounce): cleans up a push button. Provides a held level and a one-clock pressed pulse.
+- ```collision_input.v``` (module collision_input): the input stage of the audio path. Holds the strongest collision strength seen between audio samples and converts it to a signed value.
+- ```audio_engine.v``` (module audio_engine): top level module for the audio subsystem that instantiates all audio processing modules.
+- ```sample_enable.v``` (module sample_enable): generates an enable signal every 521 clock cycles to maintain a 48 kHz sample rate (based on 25 MHz system clock).
+- ```collision_input.v``` (module collision_input): picks the strongest collision event between audio samples, formats and sends the signal to the audio engine
+- ```resonator_bank.v``` (module resonator_bank): synthesizes collision sounds using modal synthesis method. Uses precomputed coefficients loaded from a .mem file.
+  - ```modal_coeffs.mem```: recursive filter coefficients used by resonator_bank
+- ```audio_limiter.v``` (module audio_limiter): reduces amplitude envelope when it exceeds the board's audio output range
+- ```audio_pwm.v``` (module pwm_audio): generates pulse width modulated signal for board's audio output
 
 ### Test Bench Files
 
@@ -49,6 +54,12 @@ All three testbenches are simulation only. None of them prints a pass or fail re
     * `seq_div` (two copies: inverse edge length and edge x step)
     * `seq_sqrt` (edge length)
   * `audio_engine`
+    * `sample_enable`
+    * `collision_input`
+    * `resonator_bank`
+    * `audio_limiter`
+      * `seq_div`
+    * `pwm_audio`
  
 ---
 
@@ -229,6 +240,8 @@ AI assistance was used in the following areas:
 - Transferring our Python golden model to a verilog implementation
 - Bug fixes in Python and Verilog
 - Helping with testbench writing
-- Audio limiter and Pulse width modulation implementation
+- Audio limiter as a quick bug fix
+- Help with pulse width modulation implementation
 
 All mathematical derivations, IP core/hardware research, physical model research, and architecture was ultimately performed by humans.
+For audio, due to Vivado's waveform viewer being uninformative, sample data was exported to MATLAB to inspect audio.
