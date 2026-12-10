@@ -196,13 +196,6 @@ B &= 2PQ \cdot V_x - V_y \cdot \frac{1}{P^2+Q^2}
 \end{aligned}
 $$
 
-$$
-\begin{aligned}
-A &= V_x \cdot \frac{1}{P^2+Q^2} + V_y \cdot 2PQ \\
-B &= 2PQ \cdot V_x - V_y \cdot \frac{1}{P^2+Q^2}
-\end{aligned}
-$$
-
 - Lastly, we multiply both of these terms by `inv_sqr_mag` to get the x and y reflection components respectively. However, each result will have a signed $35.31$ bit width, so we need to truncate it.
 
 We also simultaneously need to make sure that particles do not go out of bounds of the screen. To ensure this, we perform a similar reflection operation on the particle velocities, but since we know the unit normal vector of each edge of the screen, we compute the resulting reflection that way (much simpler). We also do a check every time the positions are being moved to ensure that the particles stay on the screen.
