@@ -8,7 +8,7 @@
 In this project, we are creating a simple particle simulation with reactive audio on an FPGA board using Verilog. The user will be able to use the up/down/left/right push buttons to move a cursor on the screen, which is displayed through the VGA output. Pressing the center button of the 5 push buttons will define the start pixel of an edge, and pressing again after moving the cursor will complete an edge. Particles begin spawning at the location of the cursor when the first switch is lifted up. Particles collide with created edges and the boundaries of the screen and bounce. When particles make contact with other particles and edges, they produce sound effects based on how hard they hit the other object, which can be heard on the mono audio output.
 
 ## How to run the project
-Add all of the verilog files from the RTL folder into a Vivado project as sources, as well as all of the data files with .mem file suffix. The latter are required to be loaded in order for the audio simulation to work properly. The top.xdc file needs to be selected as the constraints file.
+Add all of the verilog files from the RTL folder into a Vivado project as sources, as well the data file titled "modal_coeffs.mem". The latter is required for the audio simulation as the code will search for a file with this title (see [docs/audio_tools](docs/audio_tools.md)). The top.xdc file needs to be selected as the constraints file.
 
 ## Project Outline
 
@@ -29,7 +29,7 @@ Add all of the verilog files from the RTL folder into a Vivado project as source
 - vga_ball.v (module vga_ball): 640x480 at 60 Hz VGA timing and output. Requests rows from the renderer and draws the cursor.
 - debounce.v (module debounce): cleans up a push button. Provides a held level and a one-clock pressed pulse.
 - collision_input.v (module collision_input): the input stage of the audio path. Holds the strongest collision strength seen between audio samples and converts it to a signed value.
-- audio_engine and the .mem files: the audio synthesis that turns collision strength into sound and drives the PWM output. It loads its coefficients from the .mem data files, which is why they must be added to the Vivado project.
+- audio_engine.v (module audio_engine): top level module for the audio synthesis that turns collision strength into sound and drives the PWM output. It loads its coefficients from the .mem data files, which is why they must be added to the Vivado project.
 
 ### Test Bench Files
 
@@ -225,19 +225,10 @@ $$
 
 ## AI Attribution:
 AI assistance was used in the following areas:
-Validation of fixed point math:
-- During preliminary calculations, I used Claude to double check that my fixed point math was cascading through the mathematical formulas correctly, and that I was not adding or missing out on extra integer or fractional bits.
+- Validation of fixed point math
+- Transferring our Python golden model to a verilog implementation
+- Bug fixes in Python and Verilog
+- Helping with testbench writing
+- Audio limiter and Pulse width modulation implementation
 
-Transferring our Python golden model to a verilog implementation:
-- Since the architecture of our project was extremely large, we utilized the Python golden model to inform our design decisions in Verilog. We fed large sections of handwritten Python code into LLMs to help us translate them into Verilog code that would work on board an FPGA. If we had more time for this project, we would have preferred to write everything by hand.
-
-Bug fixes in Python and Verilog
-- To help fix ambiguous errors in Vivado and Pycharm, we requested the help of LLMs, which could quickly point out typos and syntax errors.
-
-Helping with testbench writing
-- For the single particle test bench, we needed to run the simulation for hundreds of thousands of nano seconds, and write the output to a .csv file to then be translated into floating point values. To do this, AI was used to send the testbench output directly to a csv file, and it provided advice on how to extend the runtime of a vivado simulation.
-
-Audio limiter and Pulse width modulation implementation
-- AI was utilized to implement last minute features for pulse width modulation and audio limiting.
-
-All mathematical derivations, IP core/hardware research, physical model research, and architecture was ultimately designed or performed by humans.
+All mathematical derivations, IP core/hardware research, physical model research, and architecture was ultimately performed by humans.

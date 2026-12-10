@@ -28,7 +28,7 @@ module resonator_bank_tb;
     // 25 MHz clock
     always #20 clk = ~clk;
 
-    // Advance by one audio sample
+    // advance by one audio sample
     task advance_sample;
         input signed [23:0] excitation;
 

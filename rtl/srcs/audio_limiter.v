@@ -1,8 +1,8 @@
 // =============================================================================
 // audio_limiter: peak limiter between resonator_bank and pwm_audio
 // -----------------------------------------------------------------------------
-// Keeps the output inside the PWM range so it never clips, and leaves quieter
-// sound untouched. Every sample:
+// Keeps the output inside the PWM range to avoid clipping and leaves quieter
+// sound untouched. For each sample:
 //   envelope = max(|mix|, envelope - envelope / 2^RELEASE_SHIFT)   (instant attack, ~43 ms release)
 //   envelope > THRESHOLD:  output = mix * THRESHOLD / envelope      (so |output| <= THRESHOLD)
 //   otherwise:             output = mix
