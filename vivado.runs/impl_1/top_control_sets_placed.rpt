@@ -1,0 +1,157 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
+| Date         : Tue Dec  8 13:59:03 2026
+| Host         : gigawatt running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file top_control_sets_placed.rpt
+| Design       : top
+| Device       : xc7a100t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    79 |
+|    Minimum number of control sets                        |    79 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |   243 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    79 |
+| >= 0 to < 4        |     8 |
+| >= 4 to < 6        |     5 |
+| >= 6 to < 8        |     6 |
+| >= 8 to < 10       |     9 |
+| >= 10 to < 12      |     4 |
+| >= 12 to < 14      |     2 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    45 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              74 |           45 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |            2116 |          825 |
+| Yes          | No                    | No                     |            2408 |         1045 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |             679 |          237 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++-------------------------+---------------------------------------------------------------+-----------------------------------------------------------+------------------+----------------+--------------+
+|       Clock Signal      |                         Enable Signal                         |                      Set/Reset Signal                     | Slice Load Count | Bel Load Count | Bels / Slice |
++-------------------------+---------------------------------------------------------------+-----------------------------------------------------------+------------------+----------------+--------------+
+|  clock_25mhz_BUFG       | debounce_left/E[0]                                            | debounce_left/SR[0]                                       |                1 |              1 |         1.00 |
+|  clock_25mhz_BUFG       | vga_output/can_have_pixels                                    | vga_output/VGA_VS_i_1_n_0                                 |                1 |              1 |         1.00 |
+|  clock_25mhz_BUFG       | reset_active_low_IBUF                                         |                                                           |                1 |              1 |         1.00 |
+|  clock_25mhz_BUFG       |                                                               | vga_output/VGA_HS_i_1_n_0                                 |                1 |              1 |         1.00 |
+|  clock_25mhz_BUFG       |                                                               | vga_output/VGA_G[3]_i_1_n_0                               |                1 |              1 |         1.00 |
+|  clock_25mhz_BUFG       | debounce_left/held_reg_1                                      | debounce_left/held_reg_5                                  |                2 |              2 |         1.00 |
+|  clock_100mhz_IBUF_BUFG |                                                               |                                                           |                1 |              2 |         2.00 |
+|  clock_25mhz_BUFG       |                                                               | vga_output/D[0]                                           |                2 |              3 |         1.50 |
+|  clock_25mhz_BUFG       |                                                               | vga_output/VGA_B[0]_i_1_n_0                               |                2 |              4 |         2.00 |
+|  clock_25mhz_BUFG       | audio/limiter/gain_divider/numerator_bits_left[33]_i_1__1_n_0 |                                                           |                1 |              4 |         4.00 |
+|  clock_25mhz_BUFG       |                                                               | reset_on                                                  |                3 |              5 |         1.67 |
+|  clock_25mhz_BUFG       | audio/bank/coeff_word[51]_i_1_n_0                             | audio/bank/coeff_word[50]_i_1_n_0                         |                3 |              5 |         1.67 |
+|  clock_25mhz_BUFG       | vga_output/SR[0]                                              | vga_output/current_vertical_reg[7]_0[0]                   |                2 |              5 |         2.50 |
+|  clock_25mhz_BUFG       | physics/checking_edge_index[5]_i_2_n_0                        | physics/checking_edge_index[5]_i_1_n_0                    |                2 |              6 |         3.00 |
+|  clock_25mhz_BUFG       | reset_on                                                      |                                                           |                2 |              6 |         3.00 |
+|  clock_25mhz_BUFG       | physics/hit_edge_index                                        |                                                           |                2 |              6 |         3.00 |
+|  clock_25mhz_BUFG       | physics/x_step_divider/numerator_bits_left[26]_i_1_n_0        | physics/x_step_divider/numerator_bits_left[33]_i_1__0_n_0 |                5 |              7 |         1.40 |
+|  clock_25mhz_BUFG       | physics/x_step_divider/E[0]                                   | reset_on                                                  |                3 |              7 |         2.33 |
+|  clock_25mhz_BUFG       | audio/audio_out/duty0                                         |                                                           |                1 |              7 |         7.00 |
+|  clock_25mhz_BUFG       |                                                               | physics/collision_sound[7]_i_1_n_0                        |                3 |              8 |         2.67 |
+|  clock_25mhz_BUFG       | physics/current_particle_index[7]_i_2_n_0                     | physics/physics_running39_out                             |                4 |              8 |         2.00 |
+|  clock_25mhz_BUFG       | debounce_left/held_reg_0                                      | debounce_left/held_reg_3                                  |                1 |              8 |         8.00 |
+|  clock_25mhz_BUFG       | debounce_left/cursor_y_reg[0]                                 | debounce_left/SS[0]                                       |                3 |              8 |         2.67 |
+|  clock_25mhz_BUFG       | physics/other_particle_index                                  | physics/other_particle_index[7]_i_1_n_0                   |                3 |              8 |         2.67 |
+|  clock_25mhz_BUFG       | audio/excitation/limited1                                     | audio/bank/FSM_sequential_state_reg[2]_0                  |                2 |              8 |         4.00 |
+|  clock_25mhz_BUFG       | physics/clearing_reg_n_0                                      | physics/clear_index[7]_i_1_n_0                            |                4 |              8 |         2.00 |
+|  clock_25mhz_BUFG       | row_renderer/item_index                                       | vga_output/SR[0]                                          |                4 |              9 |         2.25 |
+|  clock_25mhz_BUFG       | reset_active_low_IBUF                                         | vga_output/current_horizontal                             |                5 |              9 |         1.80 |
+|  clock_25mhz_BUFG       |                                                               | audio/timing/count[9]_i_1_n_0                             |                3 |             10 |         3.33 |
+|  clock_25mhz_BUFG       | physics/x_step_divider/busy0                                  |                                                           |                4 |             10 |         2.50 |
+|  clock_25mhz_BUFG       | vga_output/current_horizontal                                 |                                                           |                5 |             10 |         2.00 |
+|  clock_25mhz_BUFG       | physics/x_step_divider/numerator_bits_left[26]_i_1_n_0        |                                                           |                5 |             10 |         2.00 |
+|  clock_25mhz_BUFG       | physics/next_empty_slot[7]_i_1_n_0                            |                                                           |                3 |             12 |         4.00 |
+|  clock_25mhz_BUFG       | physics/next_empty_slot[7]_i_1_n_0                            | physics/next_empty_slot[8]_i_1_n_0                        |                4 |             13 |         3.25 |
+|  clock_25mhz_BUFG       |                                                               | audio/bank/audio_reset                                    |                8 |             16 |         2.00 |
+|  clock_25mhz_BUFG       | audio/bank/x_delay_1                                          | audio/bank/audio_reset                                    |                4 |             16 |         4.00 |
+|  clock_25mhz_BUFG       |                                                               | debounce_left/cursor_step_count_reg_1_sn_1                |                5 |             17 |         3.40 |
+|  clock_25mhz_BUFG       |                                                               | debounce_up/stable_count[0]_i_1__3_n_0                    |                5 |             18 |         3.60 |
+|  clock_25mhz_BUFG       | physics/length_root/radicand_bits_left[31]_i_1_n_0            |                                                           |                5 |             18 |         3.60 |
+|  clock_25mhz_BUFG       |                                                               | debounce_right/stable_count[0]_i_1__0_n_0                 |                5 |             18 |         3.60 |
+|  clock_25mhz_BUFG       |                                                               | debounce_center/stable_count[0]_i_1_n_0                   |                5 |             18 |         3.60 |
+|  clock_25mhz_BUFG       |                                                               | debounce_down/stable_count[0]_i_1__2_n_0                  |                5 |             18 |         3.60 |
+|  clock_25mhz_BUFG       |                                                               | debounce_left/stable_count[0]_i_1__1_n_0                  |                5 |             18 |         3.60 |
+|  clock_25mhz_BUFG       | debounce_center/E[0]                                          |                                                           |                9 |             19 |         2.11 |
+|  clock_25mhz_BUFG       | physics/spawn_waiting_x                                       |                                                           |               12 |             19 |         1.58 |
+|  clock_25mhz_BUFG       |                                                               | physics_timer_count[0]_i_1_n_0                            |                5 |             19 |         3.80 |
+|  clock_25mhz_BUFG       | physics/inverse_length_divider/busy0                          |                                                           |                5 |             20 |         4.00 |
+|  clock_25mhz_BUFG       | physics/working_velocity_x                                    | physics/working_velocity_y[19]_i_1_n_0                    |                5 |             20 |         4.00 |
+|  clock_25mhz_BUFG       | physics/working_velocity_x                                    | physics/working_velocity_x[19]_i_1_n_0                    |               11 |             20 |         1.82 |
+|  clock_25mhz_BUFG       | physics/particle_in_question[53]_i_2_n_0                      | physics/particle_in_question[33]_i_1_n_0                  |               14 |             20 |         1.43 |
+|  clock_25mhz_BUFG       | physics/particle_in_question[53]_i_2_n_0                      | physics/particle_in_question[53]_i_1_n_0                  |               10 |             20 |         2.00 |
+|  clock_25mhz_BUFG       | audio/limiter/gain_divider/E[0]                               | audio/bank/audio_reset                                    |                5 |             21 |         4.20 |
+|  clock_25mhz_BUFG       |                                                               | spawn_timer_count[0]_i_1_n_0                              |                6 |             22 |         3.67 |
+|  clock_25mhz_BUFG       | physics/edge_hit_size                                         |                                                           |                7 |             23 |         3.29 |
+|  clock_25mhz_BUFG       | physics/move_index                                            | physics/move_index[7]_i_1_n_0                             |                9 |             24 |         2.67 |
+|  clock_25mhz_BUFG       | debounce_left/direction_hold_count_reg[23]                    | debounce_left/held_reg_4                                  |                6 |             24 |         4.00 |
+|  clock_25mhz_BUFG       | audio/limiter/gain_divider/SR[0]                              |                                                           |                9 |             32 |         3.56 |
+|  clock_25mhz_BUFG       | audio/bank/mix_acc_0                                          | audio/bank/audio_reset                                    |                6 |             32 |         5.33 |
+|  clock_25mhz_BUFG       | audio/bank/E[0]                                               | audio/bank/audio_reset                                    |               13 |             32 |         2.46 |
+|  clock_25mhz_BUFG       | audio/bank/sample_valid                                       | audio/bank/audio_reset                                    |               12 |             32 |         2.67 |
+|  clock_25mhz_BUFG       | audio/bank/FSM_sequential_state_reg[0]_0                      | audio/bank/audio_reset                                    |                8 |             32 |         4.00 |
+|  clock_25mhz_BUFG       | physics/length_root/busy_reg_0                                | physics/length_root/busy0                                 |               11 |             37 |         3.36 |
+|  clock_25mhz_BUFG       | audio/bank/state__0[2]                                        | audio/bank/audio_reset                                    |               12 |             44 |         3.67 |
+|  clock_25mhz_BUFG       | audio/bank/state_ram                                          |                                                           |               12 |             48 |         4.00 |
+|  clock_25mhz_BUFG       | audio/limiter/gain_divider/divider_busy                       | audio/limiter/gain_divider/SR[0]                          |               17 |             54 |         3.18 |
+|  clock_25mhz_BUFG       | physics/particle_in_question[94]_i_1_n_0                      |                                                           |               26 |             55 |         2.12 |
+|  clock_25mhz_BUFG       | physics/pending_delta_x                                       |                                                           |               20 |             60 |         3.00 |
+|  clock_25mhz_BUFG       | physics/x_step_divider/busy_reg_n_0                           | physics/x_step_divider/busy0                              |               22 |             65 |         2.95 |
+|  clock_25mhz_BUFG       | audio/bank/coeff_word[51]_i_1_n_0                             |                                                           |               18 |             66 |         3.67 |
+|  clock_25mhz_BUFG       |                                                               |                                                           |               44 |             72 |         1.64 |
+|  clock_25mhz_BUFG       | physics/inverse_length_divider/busy_reg_0                     | physics/inverse_length_divider/busy0                      |               23 |             73 |         3.17 |
+|  clock_25mhz_BUFG       | physics/CED                                                   |                                                           |               41 |             95 |         2.32 |
+|  clock_25mhz_BUFG       | physics/x_step_divider/edge_write_enable                      |                                                           |               61 |            244 |         4.00 |
+|  clock_25mhz_BUFG       | physics/particle_data_reg_r1_64_127_0_2_i_1_n_0               |                                                           |              105 |            420 |         4.00 |
+|  clock_25mhz_BUFG       | physics/particle_data_reg_r1_192_255_0_2_i_1_n_0              |                                                           |              105 |            420 |         4.00 |
+|  clock_25mhz_BUFG       | physics/particle_data_reg_r1_128_191_0_2_i_1_n_0              |                                                           |              105 |            420 |         4.00 |
+|  clock_25mhz_BUFG       | physics/particle_data_reg_r1_0_63_0_2_i_4_n_0                 |                                                           |              105 |            420 |         4.00 |
+|  clock_25mhz_BUFG       |                                                               | vga_output/SR[0]                                          |              761 |           1920 |         2.52 |
+|  clock_25mhz_BUFG       | vga_output/SR[0]                                              |                                                           |              869 |           1935 |         2.23 |
++-------------------------+---------------------------------------------------------------+-----------------------------------------------------------+------------------+----------------+--------------+
+
+

@@ -93,9 +93,9 @@ module collision_engine (
 
   localparam FRACTION_BITS        = 10;     //1 pixel = 1024
   localparam SUBSTEPS             = 4;      //substeps per frame
-  localparam LAST_PARTICLE_INDEX  = 255;    //256 particle slots
+  localparam LAST_PARTICLE_INDEX  = 255;    //256 particle slots, modifiable here
   localparam MAX_EDGES            = 64;
-  localparam RADIUS               = 8;      //particle radius in pixels
+  localparam RADIUS               = 8;      //particle radius in pixels, a power of 2 for performance increases
   localparam RADIUS_SHIFT         = 3;      //RADIUS = 2^3      (change these with RADIUS,
   localparam DIAMETER_SQUARED_SHIFT = 8;    //(2R)^2 = 256 = 2^8  the radius has to be a power of 2)
   localparam CONTACT_DISTANCE     = (2 * RADIUS) << FRACTION_BITS;  //16 pixels: centers closer than this are overlapping

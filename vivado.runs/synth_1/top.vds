@@ -1,0 +1,1007 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Tue Dec  8 13:53:06 2026
+# Process ID: 27596
+# Current directory: C:/Users/tyler/Documents/Verilog/EC311-Final-Project/vivado.runs/synth_1
+# Command line: vivado.exe -log top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source top.tcl
+# Log file: C:/Users/tyler/Documents/Verilog/EC311-Final-Project/vivado.runs/synth_1/top.vds
+# Journal file: C:/Users/tyler/Documents/Verilog/EC311-Final-Project/vivado.runs/synth_1\vivado.jou
+# Running On        :gigawatt
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :26300
+# Processor Detail  :AMD Ryzen 9 8945HS w/ Radeon 780M Graphics
+# CPU Frequency     :3992 MHz
+# CPU Physical cores:8
+# CPU Logical cores :16
+# Host memory       :16422 MB
+# Swap memory       :20593 MB
+# Total Virtual     :37015 MB
+# Available Virtual :13539 MB
+#-----------------------------------------------------------
+source top.tcl -notrace
+create_project: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 530.711 ; gain = 201.762
+Command: read_checkpoint -auto_incremental -incremental C:/Users/tyler/Documents/Verilog/EC311-Final-Project/vivado.srcs/utils_1/imports/synth_1/top.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from C:/Users/tyler/Documents/Verilog/EC311-Final-Project/vivado.srcs/utils_1/imports/synth_1/top.dcp for incremental synthesis
+INFO: [Vivado 12-7989] Please ensure there are no constraint changes
+Command: synth_design -top top -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [Device 21-9227] Part: xc7a100tcsg324-1 does not have CEAM library.
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 5252
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 1400.672 ; gain = 447.945
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'top' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/top_physics.v:20]
+INFO: [Synth 8-6157] synthesizing module 'debounce' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/debounce.v:10]
+INFO: [Synth 8-6155] done synthesizing module 'debounce' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/debounce.v:10]
+INFO: [Synth 8-6157] synthesizing module 'vga_ball' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/vga_ball.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'vga_ball' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/vga_ball.v:13]
+INFO: [Synth 8-6157] synthesizing module 'renderer' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/renderer.v:17]
+INFO: [Synth 8-6155] done synthesizing module 'renderer' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/renderer.v:17]
+INFO: [Synth 8-6157] synthesizing module 'collision_engine' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/collision_engine.v:69]
+INFO: [Synth 8-6157] synthesizing module 'seq_div' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/seq_div.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'seq_div' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/seq_div.v:11]
+INFO: [Synth 8-6157] synthesizing module 'seq_sqrt' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/seq_sqrt.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'seq_sqrt' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/seq_sqrt.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'collision_engine' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/collision_engine.v:69]
+INFO: [Synth 8-6157] synthesizing module 'audio_engine' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/audio_engine.v:1]
+	Parameter NUM_MODES bound to: 5 - type: integer 
+	Parameter MEM_FILE bound to: modal_coeffs.mem - type: string 
+	Parameter OUTPUT_SHIFT bound to: 13 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'sample_enable' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/sample_enable.v:1]
+	Parameter DIVISOR bound to: 521 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'sample_enable' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/sample_enable.v:1]
+INFO: [Synth 8-6157] synthesizing module 'collision_input' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/collision_input.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'collision_input' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/collision_input.v:1]
+INFO: [Synth 8-6157] synthesizing module 'resonator_bank' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/resonator_bank.v:1]
+	Parameter NUM_MODES bound to: 5 - type: integer 
+	Parameter MEM_FILE bound to: modal_coeffs.mem - type: string 
+INFO: [Synth 8-3876] $readmem data file 'modal_coeffs.mem' is read successfully [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/resonator_bank.v:37]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/resonator_bank.v:135]
+INFO: [Synth 8-6155] done synthesizing module 'resonator_bank' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/resonator_bank.v:1]
+INFO: [Synth 8-6157] synthesizing module 'audio_limiter' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/audio_limiter.v:12]
+	Parameter THRESHOLD bound to: 983040 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'audio_limiter' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/audio_limiter.v:12]
+INFO: [Synth 8-6157] synthesizing module 'pwm_audio' [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/audio_pwm.v:1]
+	Parameter OUTPUT_SHIFT bound to: 13 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'pwm_audio' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/audio_pwm.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'audio_engine' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/audio_engine.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'top' (0#1) [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/top_physics.v:20]
+WARNING: [Synth 8-7129] Port particle_data[53] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[52] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[51] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[50] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[49] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[48] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[47] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[46] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[45] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[44] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[43] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[42] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[41] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[40] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[39] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[38] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[37] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[36] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[35] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[34] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[33] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[32] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[31] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[30] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[29] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[28] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[27] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[26] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[25] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[24] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[23] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[22] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[21] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[20] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[19] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[18] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[17] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[16] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[15] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[14] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[13] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[12] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[11] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[10] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[9] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[8] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[7] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[6] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[5] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[4] in module renderer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port particle_data[3] in module renderer is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 1579.293 ; gain = 626.566
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 1579.293 ; gain = 626.566
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 1579.293 ; gain = 626.566
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.287 . Memory (MB): peak = 1579.293 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/top.xdc]
+Finished Parsing XDC File [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/top.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/top.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1688.945 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.047 . Memory (MB): peak = 1688.945 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:27 ; elapsed = 00:00:29 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:27 ; elapsed = 00:00:29 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:27 ; elapsed = 00:00:29 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Preparing Guide Design
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Doing Graph Differ : Time (s): cpu = 00:00:28 ; elapsed = 00:00:31 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+top__GCB1renderer__GB4renderer__GB3renderer__GB2renderer__GB1renderer__GB0---------------------------------------------------------------------------------
+Finished Preparing Guide Design : Time (s): cpu = 00:00:28 ; elapsed = 00:00:31 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'resonator_bank'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                   CLEAR |                              000 |                              000
+                    IDLE |                              001 |                              001
+                    LOAD |                              010 |                              010
+                    MAC1 |                              011 |                              011
+                    MAC2 |                              100 |                              100
+                    MAC3 |                              101 |                              101
+                   WRITE |                              110 |                              110
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'resonator_bank'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:29 ; elapsed = 00:00:32 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Mimic Skeleton from Reference
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Mimic Skeleton from Reference : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+
+
+Incremental Synthesis Report Summary:
+
+1. Incremental synthesis run: yes
+
+   Stitch points used : changed
+
+
+2. Change Summary
+
+Report Incremental Modules: 
++------+----------------+------------+----------+----------+
+|      |Changed Modules |Replication |Instances |Changed % |
++------+----------------+------------+----------+----------+
+|1     |resonator_bank  |           1|      1849|    1.5376|
++------+----------------+------------+----------+----------+
+
+
+   Full Design Size (number of cells) : 120252
+   Resynthesis Design Size (number of cells) : 23531
+   Resynth % : 19.5681,  Reuse % : 80.4319
+
+3. Reference Checkpoint Information
+
++-------------------------------------------------------------------------------------------------------------------+
+| DCP Location:  | C:/Users/tyler/Documents/Verilog/EC311-Final-Project/vivado.srcs/utils_1/imports/synth_1/top.dcp |
++-------------------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------+------------------------------+
+|         DCP Information        |             Value            |
++--------------------------------+------------------------------+
+| Vivado Version                 |                    v2024.1 |
+| DCP State                      |                              |
++--------------------------------+------------------------------+
+
+
+
+Report RTL Partitions: 
++------+----------------------+------------+----------+
+|      |RTL Partition         |Replication |Instances |
++------+----------------------+------------+----------+
+|1     |top__GCB0             |           1|     23531|
+|2     |renderer__GB0_#REUSE# |           1|         0|
+|3     |renderer__GB1_#REUSE# |           1|         0|
+|4     |renderer__GB2_#REUSE# |           1|         0|
+|5     |renderer__GB3_#REUSE# |           1|         0|
+|6     |renderer__GB4_#REUSE# |           1|         0|
+|7     |top__GCB1_#REUSE#     |           1|         0|
++------+----------------------+------------+----------+
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   64 Bit       Adders := 5     
+	   3 Input   64 Bit       Adders := 3     
+	   2 Input   44 Bit       Adders := 1     
+	   2 Input   43 Bit       Adders := 1     
+	   2 Input   38 Bit       Adders := 1     
+	   3 Input   35 Bit       Adders := 1     
+	   2 Input   32 Bit       Adders := 3     
+	   3 Input   32 Bit       Adders := 1     
+	   2 Input   27 Bit       Adders := 1     
+	   2 Input   26 Bit       Adders := 2     
+	   2 Input   25 Bit       Adders := 4     
+	   3 Input   22 Bit       Adders := 2     
+	   2 Input   22 Bit       Adders := 2     
+	   3 Input   21 Bit       Adders := 2     
+	   3 Input   11 Bit       Adders := 1     
+	   2 Input   11 Bit       Adders := 2     
+	   3 Input   10 Bit       Adders := 1     
+	   2 Input   10 Bit       Adders := 1     
+	   2 Input    9 Bit       Adders := 1     
+	   2 Input    8 Bit       Adders := 6     
+	   2 Input    7 Bit       Adders := 2     
+	   2 Input    6 Bit       Adders := 5     
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    3 Bit       Adders := 2     
+	   2 Input    2 Bit       Adders := 1     
++---XORs : 
+	   2 Input      8 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 1     
++---Registers : 
+	               95 Bit    Registers := 2     
+	               54 Bit    Registers := 1     
+	               53 Bit    Registers := 1     
+	               48 Bit    Registers := 1     
+	               44 Bit    Registers := 1     
+	               34 Bit    Registers := 13    
+	               32 Bit    Registers := 6     
+	               31 Bit    Registers := 1     
+	               26 Bit    Registers := 1     
+	               24 Bit    Registers := 2     
+	               20 Bit    Registers := 5     
+	               18 Bit    Registers := 1     
+	               16 Bit    Registers := 1     
+	               11 Bit    Registers := 1     
+	               10 Bit    Registers := 5     
+	                9 Bit    Registers := 6     
+	                8 Bit    Registers := 8     
+	                7 Bit    Registers := 1     
+	                6 Bit    Registers := 6     
+	                5 Bit    Registers := 1     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 27    
++---Multipliers : 
+	              32x35  Multipliers := 1     
+	              11x53  Multipliers := 2     
+	              16x38  Multipliers := 2     
+	              17x32  Multipliers := 1     
++---RAMs : 
+	               2K Bit	(64 X 34 bit)          RAMs := 1     
+	               1K Bit	(64 X 20 bit)          RAMs := 1     
+	               1K Bit	(64 X 23 bit)          RAMs := 1     
+	               1K Bit	(64 X 27 bit)          RAMs := 1     
+	              704 Bit	(64 X 11 bit)          RAMs := 2     
+	              640 Bit	(64 X 10 bit)          RAMs := 1     
+	              576 Bit	(64 X 9 bit)          RAMs := 1     
+	              240 Bit	(5 X 48 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input   95 Bit        Muxes := 17    
+	   6 Input   95 Bit        Muxes := 2     
+	   6 Input   54 Bit        Muxes := 1     
+	   4 Input   48 Bit        Muxes := 1     
+	   7 Input   44 Bit        Muxes := 1     
+	   2 Input   40 Bit        Muxes := 2     
+	   2 Input   35 Bit        Muxes := 1     
+	   2 Input   34 Bit        Muxes := 4     
+	   4 Input   34 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 4     
+	   7 Input   32 Bit        Muxes := 1     
+	   2 Input   27 Bit        Muxes := 2     
+	   2 Input   25 Bit        Muxes := 4     
+	   2 Input   24 Bit        Muxes := 2     
+	   4 Input   24 Bit        Muxes := 1     
+	   2 Input   23 Bit        Muxes := 1     
+	   2 Input   20 Bit        Muxes := 19    
+	   4 Input   18 Bit        Muxes := 1     
+	   2 Input   17 Bit        Muxes := 1     
+	   2 Input   11 Bit        Muxes := 4     
+	   2 Input   10 Bit        Muxes := 1     
+	   2 Input    9 Bit        Muxes := 4     
+	   2 Input    8 Bit        Muxes := 12    
+	   2 Input    6 Bit        Muxes := 3     
+	   2 Input    3 Bit        Muxes := 2     
+	   7 Input    3 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 64    
+	   5 Input    1 Bit        Muxes := 2     
+	   4 Input    1 Bit        Muxes := 5     
+	   7 Input    1 Bit        Muxes := 7     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-6040] Register next_empty_slot_reg_rep driving address of a ROM cannot be packed in BRAM/URAM because of presence of initial value.
+WARNING: [Synth 8-6040] Register next_empty_slot_reg_rep driving address of a ROM cannot be packed in BRAM/URAM because of presence of initial value.
+INFO: [Synth 8-5845] Not enough pipeline registers after wide multiplier. Recommended levels of pipeline registers is 2 [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/collision_engine.v:436]
+INFO: [Synth 8-5845] Not enough pipeline registers after wide multiplier. Recommended levels of pipeline registers is 2 [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/collision_engine.v:435]
+INFO: [Synth 8-5845] Not enough pipeline registers after wide multiplier. Recommended levels of pipeline registers is 4 [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/collision_engine.v:398]
+INFO: [Synth 8-5845] Not enough pipeline registers after wide multiplier. Recommended levels of pipeline registers is 3 [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/collision_engine.v:399]
+INFO: [Synth 8-5845] Not enough pipeline registers after wide multiplier. Recommended levels of pipeline registers is 3 [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/collision_engine.v:400]
+DSP Report: Generating DSP pending_length_squared1, operation Mode is: A*B.
+DSP Report: operator pending_length_squared1 is absorbed into DSP pending_length_squared1.
+DSP Report: Generating DSP closing_speed0, operation Mode is: (D'-A)*B.
+DSP Report: register closing_speed0 is absorbed into DSP closing_speed0.
+DSP Report: operator closing_speed0 is absorbed into DSP closing_speed0.
+DSP Report: operator velocity_difference_x is absorbed into DSP closing_speed0.
+DSP Report: Generating DSP closing_speed, operation Mode is: PCIN+(D'-A)*B.
+DSP Report: register closing_speed is absorbed into DSP closing_speed.
+DSP Report: operator closing_speed is absorbed into DSP closing_speed.
+DSP Report: operator closing_speed0 is absorbed into DSP closing_speed.
+DSP Report: operator velocity_difference_y is absorbed into DSP closing_speed.
+DSP Report: Generating DSP impulse_y_full, operation Mode is: A*B.
+DSP Report: operator impulse_y_full is absorbed into DSP impulse_y_full.
+DSP Report: operator impulse_y_full is absorbed into DSP impulse_y_full.
+DSP Report: Generating DSP impulse_y_full, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator impulse_y_full is absorbed into DSP impulse_y_full.
+DSP Report: operator impulse_y_full is absorbed into DSP impulse_y_full.
+DSP Report: Generating DSP impulse_x_full, operation Mode is: A*B.
+DSP Report: operator impulse_x_full is absorbed into DSP impulse_x_full.
+DSP Report: operator impulse_x_full is absorbed into DSP impulse_x_full.
+DSP Report: Generating DSP impulse_x_full, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator impulse_x_full is absorbed into DSP impulse_x_full.
+DSP Report: operator impulse_x_full is absorbed into DSP impulse_x_full.
+DSP Report: Generating DSP distance_squared0, operation Mode is: A*B.
+DSP Report: operator distance_squared0 is absorbed into DSP distance_squared0.
+DSP Report: Generating DSP distance_squared, operation Mode is: C+A*B.
+DSP Report: operator distance_squared is absorbed into DSP distance_squared.
+DSP Report: operator distance_squared0 is absorbed into DSP distance_squared.
+DSP Report: Generating DSP along_edge_term0, operation Mode is: A*B.
+DSP Report: operator along_edge_term0 is absorbed into DSP along_edge_term0.
+DSP Report: Generating DSP along_edge_term, operation Mode is: PCIN-A*B.
+DSP Report: operator along_edge_term is absorbed into DSP along_edge_term.
+DSP Report: operator along_edge_term0 is absorbed into DSP along_edge_term.
+DSP Report: Generating DSP distance_term0, operation Mode is: A*B.
+DSP Report: operator distance_term0 is absorbed into DSP distance_term0.
+DSP Report: Generating DSP distance_term, operation Mode is: PCIN+A*B.
+DSP Report: operator distance_term is absorbed into DSP distance_term.
+DSP Report: operator distance_term0 is absorbed into DSP distance_term.
+DSP Report: Generating DSP velocity_across_times_inverse, operation Mode is: A*B2.
+DSP Report: register reflect_velocity_across_reg is absorbed into DSP velocity_across_times_inverse.
+DSP Report: operator velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: operator velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: Generating DSP velocity_across_times_inverse, operation Mode is: (PCIN>>17)+A*B2.
+DSP Report: register reflect_velocity_across_reg is absorbed into DSP velocity_across_times_inverse.
+DSP Report: operator velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: operator velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: Generating DSP velocity_across_times_inverse, operation Mode is: A2*B.
+DSP Report: register velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: operator velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: operator velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: Generating DSP velocity_across_times_inverse, operation Mode is: (PCIN>>17)+A2*B.
+DSP Report: register velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: operator velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: operator velocity_across_times_inverse is absorbed into DSP velocity_across_times_inverse.
+DSP Report: Generating DSP scaled_times_delta_y, operation Mode is: A2*B.
+DSP Report: register scaled_times_delta_y is absorbed into DSP scaled_times_delta_y.
+DSP Report: operator scaled_times_delta_y is absorbed into DSP scaled_times_delta_y.
+DSP Report: operator scaled_times_delta_y is absorbed into DSP scaled_times_delta_y.
+DSP Report: Generating DSP scaled_times_delta_y, operation Mode is: A2*B.
+DSP Report: register scaled_times_delta_y is absorbed into DSP scaled_times_delta_y.
+DSP Report: operator scaled_times_delta_y is absorbed into DSP scaled_times_delta_y.
+DSP Report: operator scaled_times_delta_y is absorbed into DSP scaled_times_delta_y.
+DSP Report: Generating DSP scaled_times_delta_y, operation Mode is: (PCIN>>17)+A2*B.
+DSP Report: register scaled_times_delta_y is absorbed into DSP scaled_times_delta_y.
+DSP Report: operator scaled_times_delta_y is absorbed into DSP scaled_times_delta_y.
+DSP Report: operator scaled_times_delta_y is absorbed into DSP scaled_times_delta_y.
+DSP Report: Generating DSP apply_restitution_return0, operation Mode is: A*B.
+DSP Report: operator apply_restitution_return0 is absorbed into DSP apply_restitution_return0.
+DSP Report: Generating DSP scaled_times_delta_x, operation Mode is: A2*B.
+DSP Report: register scaled_times_delta_x is absorbed into DSP scaled_times_delta_x.
+DSP Report: operator scaled_times_delta_x is absorbed into DSP scaled_times_delta_x.
+DSP Report: operator scaled_times_delta_x is absorbed into DSP scaled_times_delta_x.
+DSP Report: Generating DSP scaled_times_delta_x, operation Mode is: A2*B.
+DSP Report: register scaled_times_delta_x is absorbed into DSP scaled_times_delta_x.
+DSP Report: operator scaled_times_delta_x is absorbed into DSP scaled_times_delta_x.
+DSP Report: operator scaled_times_delta_x is absorbed into DSP scaled_times_delta_x.
+DSP Report: Generating DSP scaled_times_delta_x, operation Mode is: (PCIN>>17)+A2*B.
+DSP Report: register scaled_times_delta_x is absorbed into DSP scaled_times_delta_x.
+DSP Report: operator scaled_times_delta_x is absorbed into DSP scaled_times_delta_x.
+DSP Report: operator scaled_times_delta_x is absorbed into DSP scaled_times_delta_x.
+DSP Report: Generating DSP apply_restitution_return0, operation Mode is: A*B.
+DSP Report: operator apply_restitution_return0 is absorbed into DSP apply_restitution_return0.
+DSP Report: Generating DSP velocity_across0, operation Mode is: A*B.
+DSP Report: operator velocity_across0 is absorbed into DSP velocity_across0.
+DSP Report: Generating DSP velocity_across, operation Mode is: PCIN-A*B.
+DSP Report: operator velocity_across is absorbed into DSP velocity_across.
+DSP Report: operator velocity_across0 is absorbed into DSP velocity_across.
+DSP Report: Generating DSP crossing_term0, operation Mode is: A*B.
+DSP Report: operator crossing_term0 is absorbed into DSP crossing_term0.
+DSP Report: operator crossing_term0 is absorbed into DSP crossing_term0.
+DSP Report: Generating DSP crossing_term0, operation Mode is: A*B.
+DSP Report: operator crossing_term0 is absorbed into DSP crossing_term0.
+DSP Report: operator crossing_term0 is absorbed into DSP crossing_term0.
+DSP Report: Generating DSP reaches_line30, operation Mode is: PCIN+A:B+C.
+DSP Report: operator reaches_line30 is absorbed into DSP reaches_line30.
+DSP Report: Generating DSP p_0_out, operation Mode is: A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+DSP Report: Generating DSP p_0_out, operation Mode is: A*B.
+DSP Report: operator p_0_out is absorbed into DSP p_0_out.
+INFO: [Synth 8-5845] Not enough pipeline registers after wide multiplier. Recommended levels of pipeline registers is 2 [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/audio_limiter.v:37]
+DSP Report: Generating DSP bank/acc0, operation Mode is: C+A*B.
+DSP Report: operator bank/acc0 is absorbed into DSP bank/acc0.
+DSP Report: operator bank/product is absorbed into DSP bank/acc0.
+DSP Report: Generating DSP bank/product, operation Mode is: A*B.
+DSP Report: operator bank/product is absorbed into DSP bank/product.
+DSP Report: Generating DSP limiter/scaled, operation Mode is: A''*B2.
+DSP Report: register limiter/scaled is absorbed into DSP limiter/scaled.
+DSP Report: register limiter/scaled is absorbed into DSP limiter/scaled.
+DSP Report: register limiter/scaled is absorbed into DSP limiter/scaled.
+DSP Report: operator limiter/scaled is absorbed into DSP limiter/scaled.
+DSP Report: operator limiter/scaled is absorbed into DSP limiter/scaled.
+DSP Report: Generating DSP limiter/scaled, operation Mode is: (PCIN>>17)+A2*B''.
+DSP Report: register bank/mix_reg is absorbed into DSP limiter/scaled.
+DSP Report: register limiter/held_reg is absorbed into DSP limiter/scaled.
+DSP Report: register limiter/scaled is absorbed into DSP limiter/scaled.
+DSP Report: operator limiter/scaled is absorbed into DSP limiter/scaled.
+DSP Report: operator limiter/scaled is absorbed into DSP limiter/scaled.
+INFO: [Synth 8-7067] Removed DRAM instance physics/i_172/i_0/edge_contact_term_reg_0_63_0_2 from module extram__22 due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance physics/i_172/i_0/edge_contact_term_reg_0_63_3_5 from module extram__22 due to constant propagation
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[0] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[0] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[0] )
+INFO: [Synth 8-3886] merging instance 'physics/length_root/radicand_bits_left_reg[0]' (FDE) to 'physics/length_root/radicand_bits_left_reg[1]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/length_root/\radicand_bits_left_reg[1] )
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[0]' (FDRE) to 'audio/bank/x_delay_reg[1]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[0]' (FDRE) to 'audio/bank/x_frame_reg[1]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[1]' (FDRE) to 'audio/bank/x_delay_reg[2]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[1]' (FDRE) to 'audio/bank/x_frame_reg[2]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[2]' (FDRE) to 'audio/bank/x_delay_reg[3]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[2]' (FDRE) to 'audio/bank/x_frame_reg[3]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[3]' (FDRE) to 'audio/bank/x_delay_reg[4]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[3]' (FDRE) to 'audio/bank/x_frame_reg[4]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[4]' (FDRE) to 'audio/bank/x_delay_reg[5]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[4]' (FDRE) to 'audio/bank/x_frame_reg[5]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[5]' (FDRE) to 'audio/bank/x_delay_reg[6]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[5]' (FDRE) to 'audio/bank/x_frame_reg[6]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[6]' (FDRE) to 'audio/bank/x_delay_reg[7]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[6]' (FDRE) to 'audio/bank/x_frame_reg[7]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[7]' (FDRE) to 'audio/bank/x_delay_reg[8]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[7]' (FDRE) to 'audio/bank/x_frame_reg[8]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[8]' (FDRE) to 'audio/bank/x_delay_reg[9]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[8]' (FDRE) to 'audio/bank/x_frame_reg[9]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[9]' (FDRE) to 'audio/bank/x_delay_reg[10]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[9]' (FDRE) to 'audio/bank/x_frame_reg[10]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[10]' (FDRE) to 'audio/bank/x_delay_reg[11]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[10]' (FDRE) to 'audio/bank/x_frame_reg[11]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[11]' (FDRE) to 'audio/bank/x_delay_reg[20]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[11]' (FDRE) to 'audio/bank/x_frame_reg[20]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[20]' (FDRE) to 'audio/bank/x_delay_reg[21]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[20]' (FDRE) to 'audio/bank/x_frame_reg[21]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[21]' (FDRE) to 'audio/bank/x_delay_reg[22]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[21]' (FDRE) to 'audio/bank/x_frame_reg[22]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_delay_reg[22]' (FDRE) to 'audio/bank/x_delay_reg[23]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[22]' (FDRE) to 'audio/bank/x_frame_reg[23]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/bank/x_delay_reg[23] )
+INFO: [Synth 8-3886] merging instance 'audio/bank/x_frame_reg[23]' (FDRE) to 'audio/bank/x_delay_reg[23]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[20]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[21]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[21]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[22]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[22]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[23]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[23]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[24]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[24]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[25]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[25]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[26]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[26]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[27]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[27]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[28]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[28]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[29]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[29]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[30]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[30]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[31]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[31]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[32]'
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/denominator_held_reg[32]' (FDE) to 'physics/inverse_length_divider/denominator_held_reg[33]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\denominator_held_reg[33] )
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[36]' (FDE) to 'audio/bank/coeff_word_reg[5]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[18]' (FDE) to 'audio/bank/coeff_word_reg[21]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[2]' (FDE) to 'audio/bank/coeff_word_reg[23]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[20]' (FDE) to 'audio/bank/coeff_word_reg[43]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[40]' (FDE) to 'audio/bank/coeff_word_reg[44]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[4]' (FDE) to 'audio/bank/coeff_word_reg[22]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[22]' (FDE) to 'audio/bank/coeff_word_reg[9]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[5]' (FDE) to 'audio/bank/coeff_word_reg[7]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[24]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[7]' (FDE) to 'audio/bank/coeff_word_reg[47]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[25]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[8]' (FDE) to 'audio/bank/coeff_word_reg[52]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[26]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[45]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[27]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[46]' (FDE) to 'audio/bank/coeff_word_reg[50]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[28]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[29]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[48]' (FDE) to 'audio/bank/coeff_word_reg[52]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[30]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[13]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[31]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[32]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[15]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[33]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[52]' (FDE) to 'audio/bank/coeff_word_reg[35]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[16]' (FDE) to 'audio/bank/coeff_word_reg[53]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[34]' (FDE) to 'audio/bank/coeff_word_reg[35]'
+INFO: [Synth 8-3886] merging instance 'audio/bank/coeff_word_reg[53]' (FDE) to 'audio/bank/coeff_word_reg[17]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/bank/coeff_word_reg[17] )
+INFO: [Synth 8-3333] propagating constant 1 across sequential element (\audio/bank/coeff_word_reg[35] )
+INFO: [Synth 8-3886] merging instance 'audio/limiter/divisor_reg[32]' (FDRE) to 'audio/limiter/divisor_reg[33]'
+INFO: [Synth 8-3886] merging instance 'audio/limiter/gain_divider/denominator_held_reg[32]' (FDE) to 'audio/limiter/gain_divider/denominator_held_reg[33]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/divisor_reg[33] )
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[11]' (FDE) to 'physics/x_step_divider/denominator_held_reg[12]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[12]' (FDE) to 'physics/x_step_divider/denominator_held_reg[13]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[13]' (FDE) to 'physics/x_step_divider/denominator_held_reg[14]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[14]' (FDE) to 'physics/x_step_divider/denominator_held_reg[15]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[15]' (FDE) to 'physics/x_step_divider/denominator_held_reg[16]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[16]' (FDE) to 'physics/x_step_divider/denominator_held_reg[17]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[17]' (FDE) to 'physics/x_step_divider/denominator_held_reg[18]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[18]' (FDE) to 'physics/x_step_divider/denominator_held_reg[19]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[19]' (FDE) to 'physics/x_step_divider/denominator_held_reg[20]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[20]' (FDE) to 'physics/x_step_divider/denominator_held_reg[21]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[21]' (FDE) to 'physics/x_step_divider/denominator_held_reg[22]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[22]' (FDE) to 'physics/x_step_divider/denominator_held_reg[23]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[23]' (FDE) to 'physics/x_step_divider/denominator_held_reg[24]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[24]' (FDE) to 'physics/x_step_divider/denominator_held_reg[25]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[25]' (FDE) to 'physics/x_step_divider/denominator_held_reg[26]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[26]' (FDE) to 'physics/x_step_divider/denominator_held_reg[27]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[27]' (FDE) to 'physics/x_step_divider/denominator_held_reg[28]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[28]' (FDE) to 'physics/x_step_divider/denominator_held_reg[29]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[29]' (FDE) to 'physics/x_step_divider/denominator_held_reg[30]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[30]' (FDE) to 'physics/x_step_divider/denominator_held_reg[31]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[31]' (FDE) to 'physics/x_step_divider/denominator_held_reg[32]'
+INFO: [Synth 8-3886] merging instance 'physics/x_step_divider/denominator_held_reg[32]' (FDE) to 'physics/x_step_divider/denominator_held_reg[33]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\denominator_held_reg[33] )
+INFO: [Synth 8-7067] Removed DRAM instance physics/i_172/i_0/edge_contact_term_reg_0_63_0_2 from module extram__22 due to constant propagation
+INFO: [Synth 8-3886] merging instance 'physics/inverse_length_divider/numerator_bits_left_reg[0]' (FDE) to 'physics/inverse_length_divider/numerator_bits_left_reg[1]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[1] )
+INFO: [Synth 8-3886] merging instance 'audio/limiter/gain_divider/numerator_bits_left_reg[0]' (FDE) to 'audio/limiter/gain_divider/numerator_bits_left_reg[1]'
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Common 17-14] Message 'Synth 8-3886' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[1] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[1] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/length_root/\radicand_bits_left_reg[3] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/bank/x_delay_reg[23] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/denominator_held_reg[33] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[2] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[2] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[2] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/length_root/\radicand_bits_left_reg[5] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[3] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[3] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[3] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/length_root/\radicand_bits_left_reg[7] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[4] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[4] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[4] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/length_root/\radicand_bits_left_reg[9] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[5] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[5] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[5] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/length_root/\radicand_bits_left_reg[11] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[6] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[6] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[6] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[7] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[7] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[7] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[8] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[8] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[8] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[9] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[9] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[9] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[10] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[10] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[10] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[11] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[11] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[11] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[12] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[12] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[12] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[13] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[13] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[13] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[14] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[14] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[14] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[15] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[15] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\numerator_bits_left_reg[15] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[16] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[16] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[17] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[17] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[18] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[18] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[19] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[19] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[20] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[20] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[21] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[21] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[22] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[22] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[23] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[23] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[24] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[24] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[25] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[25] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[26] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[26] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[27] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[27] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[28] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[28] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[29] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\audio/limiter/gain_divider/numerator_bits_left_reg[29] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[30] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/inverse_length_divider/\numerator_bits_left_reg[31] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (physics/x_step_divider/\denominator_held_reg[10] )
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:01:37 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+ Sort Area is top__GCB0 velocity_across_times_inverse_15 : 0 0 : 3119 6257 : Used 1 time 0
+ Sort Area is top__GCB0 velocity_across_times_inverse_15 : 0 1 : 3138 6257 : Used 1 time 0
+ Sort Area is top__GCB0 limiter/scaled_2f : 0 0 : 3070 5715 : Used 1 time 0
+ Sort Area is top__GCB0 limiter/scaled_2f : 0 1 : 2645 5715 : Used 1 time 0
+ Sort Area is top__GCB0 closing_speed0_2 : 0 0 : 2568 5251 : Used 1 time 0
+ Sort Area is top__GCB0 closing_speed0_2 : 0 1 : 2683 5251 : Used 1 time 0
+ Sort Area is top__GCB0 velocity_across_times_inverse_18 : 0 0 : 2474 4967 : Used 1 time 0
+ Sort Area is top__GCB0 velocity_across_times_inverse_18 : 0 1 : 2493 4967 : Used 1 time 0
+ Sort Area is top__GCB0 impulse_x_full_8 : 0 0 : 2304 4857 : Used 1 time 0
+ Sort Area is top__GCB0 impulse_x_full_8 : 0 1 : 2553 4857 : Used 1 time 0
+ Sort Area is top__GCB0 impulse_y_full_5 : 0 0 : 2304 4857 : Used 1 time 0
+ Sort Area is top__GCB0 impulse_y_full_5 : 0 1 : 2553 4857 : Used 1 time 0
+ Sort Area is top__GCB0 distance_term0_10 : 0 0 : 1619 3623 : Used 1 time 0
+ Sort Area is top__GCB0 distance_term0_10 : 0 1 : 1722 3623 : Used 1 time 0
+ Sort Area is top__GCB0 distance_term0_10 : 0 2 : 282 3623 : Used 1 time 0
+ Sort Area is top__GCB0 along_edge_term0_d : 0 0 : 1619 3467 : Used 1 time 0
+ Sort Area is top__GCB0 along_edge_term0_d : 0 1 : 1848 3467 : Used 1 time 0
+ Sort Area is top__GCB0 bank/acc0_2d : 0 0 : 3251 3251 : Used 1 time 0
+ Sort Area is top__GCB0 velocity_across0_20 : 0 0 : 1491 3197 : Used 1 time 0
+ Sort Area is top__GCB0 velocity_across0_20 : 0 1 : 1706 3197 : Used 1 time 0
+ Sort Area is top__GCB0 bank/product_2b : 0 0 : 3117 3117 : Used 1 time 0
+ Sort Area is top__GCB0 scaled_times_delta_x_1b : 0 0 : 1549 3100 : Used 1 time 0
+ Sort Area is top__GCB0 scaled_times_delta_x_1b : 0 1 : 1551 3100 : Used 1 time 0
+ Sort Area is top__GCB0 scaled_times_delta_y_24 : 0 0 : 1549 3100 : Used 1 time 0
+ Sort Area is top__GCB0 scaled_times_delta_y_24 : 0 1 : 1551 3100 : Used 1 time 0
+ Sort Area is top__GCB0 crossing_term0_26 : 0 0 : 3088 3088 : Used 1 time 0
+ Sort Area is top__GCB0 crossing_term0_28 : 0 0 : 3088 3088 : Used 1 time 0
+ Sort Area is top__GCB0 distance_squared_b : 0 0 : 2029 2029 : Used 1 time 0
+ Sort Area is top__GCB0 distance_squared0_9 : 0 0 : 1937 1937 : Used 1 time 0
+ Sort Area is top__GCB0 apply_restitution_return0_13 : 0 0 : 1615 1615 : Used 1 time 0
+ Sort Area is top__GCB0 apply_restitution_return0_23 : 0 0 : 1615 1615 : Used 1 time 0
+ Sort Area is top__GCB0 p_0_out_29 : 0 0 : 1615 1615 : Used 1 time 0
+ Sort Area is top__GCB0 p_0_out_2a : 0 0 : 1615 1615 : Used 1 time 0
+ Sort Area is top__GCB0 scaled_times_delta_x_1e : 0 0 : 1589 1589 : Used 1 time 0
+ Sort Area is top__GCB0 scaled_times_delta_y_25 : 0 0 : 1589 1589 : Used 1 time 0
+ Sort Area is top__GCB0 pending_length_squared1_0 : 0 0 : 912 912 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++------------+---------------------------------+----------------+----------------------+----------------+
+|Module Name | RTL Object                      | Inference      | Size (Depth x Width) | Primitives     | 
++------------+---------------------------------+----------------+----------------------+----------------+
+|physics     | particle_data_reg               | User Attribute | 256 x 95             | RAM64M x 512   | 
+|physics     | edge_x_step_per_row_reg         | Implied        | 64 x 27              | RAM64M x 9     | 
+|physics     | edge_delta_y_reg                | Implied        | 64 x 11              | RAM64M x 8     | 
+|physics     | edge_delta_x_reg                | Implied        | 64 x 11              | RAM64M x 8     | 
+|physics     | edge_start_y_reg                | Implied        | 64 x 9               | RAM64M x 6     | 
+|physics     | edge_start_x_reg                | Implied        | 64 x 10              | RAM64M x 8     | 
+|physics     | edge_length_squared_reg         | Implied        | 64 x 20              | RAM64M x 7     | 
+|physics     | edge_contact_term_reg           | Implied        | 64 x 23              | RAM64M x 8     | 
+|physics     | edge_inverse_length_squared_reg | Implied        | 64 x 34              | RAM64M x 12    | 
+|top__GCB0   | audio/bank/state_ram_reg        | Implied        | 8 x 48               | RAM16X1S x 48  | 
++------------+---------------------------------+----------------+----------------------+----------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++-----------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name      | DSP Mapping       | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-----------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|collision_engine | A*B               | 11     | 11     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | (D'-A)*B          | 20     | 16     | -      | 20     | 37     | 0    | 0    | -    | 1    | 0     | 0    | 0    | 
+|collision_engine | PCIN+(D'-A)*B     | 20     | 16     | -      | 20     | 38     | 0    | 0    | -    | 1    | 0     | 0    | 0    | 
+|collision_engine | A*B               | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | (PCIN>>17)+A*B    | 21     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 18     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | (PCIN>>17)+A*B    | 21     | 16     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 16     | 16     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | C+A*B             | 16     | 16     | 31     | -      | 31     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 22     | 11     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN-A*B          | 22     | 11     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 22     | 11     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN+A*B          | 22     | 11     | -      | -      | 34     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B2              | 18     | 14     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|collision_engine | (PCIN>>17)+A*B2   | 18     | 14     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A2*B              | 18     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | (PCIN>>17)+A2*B   | 18     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A2*B              | 19     | 11     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A2*B              | 18     | 11     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | (PCIN>>17)+A2*B   | 18     | 11     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 20     | 12     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A2*B              | 19     | 11     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A2*B              | 18     | 11     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | (PCIN>>17)+A2*B   | 18     | 11     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 20     | 12     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 20     | 11     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN-A*B          | 20     | 11     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 22     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 22     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN+A:B+C        | 17     | 18     | 24     | -      | -1     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 20     | 12     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B               | 20     | 12     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|resonator_bank   | C+A*B             | 24     | 18     | 44     | -      | 44     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|resonator_bank   | A*B               | 24     | 18     | -      | -      | 42     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|audio_engine     | A''*B2            | 18     | 17     | -      | -      | 48     | 2    | 1    | -    | -    | -     | 0    | 0    | 
+|audio_engine     | (PCIN>>17)+A2*B'' | 17     | 15     | -      | -      | 48     | 1    | 2    | -    | -    | -     | 0    | 0    | 
++-----------------+-------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Stitch Unchanged AreaOpt Partitions
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Stitch Unchanged AreaOpt Partitions : Time (s): cpu = 00:00:34 ; elapsed = 00:01:37 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:46 ; elapsed = 00:01:49 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:48 ; elapsed = 00:01:52 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++------------+---------------------------------+----------------+----------------------+----------------+
+|Module Name | RTL Object                      | Inference      | Size (Depth x Width) | Primitives     | 
++------------+---------------------------------+----------------+----------------------+----------------+
+|physics     | particle_data_reg               | User Attribute | 256 x 95             | RAM64M x 512   | 
+|physics     | edge_x_step_per_row_reg         | Implied        | 64 x 27              | RAM64M x 9     | 
+|physics     | edge_delta_y_reg                | Implied        | 64 x 11              | RAM64M x 8     | 
+|physics     | edge_delta_x_reg                | Implied        | 64 x 11              | RAM64M x 8     | 
+|physics     | edge_start_y_reg                | Implied        | 64 x 9               | RAM64M x 6     | 
+|physics     | edge_start_x_reg                | Implied        | 64 x 10              | RAM64M x 8     | 
+|physics     | edge_length_squared_reg         | Implied        | 64 x 20              | RAM64M x 7     | 
+|physics     | edge_contact_term_reg           | Implied        | 64 x 23              | RAM64M x 8     | 
+|physics     | edge_inverse_length_squared_reg | Implied        | 64 x 34              | RAM64M x 12    | 
+|top__GCB0   | audio/bank/state_ram_reg        | Implied        | 8 x 48               | RAM16X1S x 48  | 
++------------+---------------------------------+----------------+----------------------+----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+CRITICAL WARNING: [Synth 8-3321] create_generated_clock attempting to set clock on an unknown port/pin for constraint at line 12 of C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/top.xdc. [C:/Users/tyler/Documents/Verilog/EC311-Final-Project/rtl/srcs/top.xdc:12]
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:48 ; elapsed = 00:02:12 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Stitch Unchanged Partitions
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Stitch Unchanged Partitions : Time (s): cpu = 00:00:49 ; elapsed = 00:02:12 . Memory (MB): peak = 1688.945 ; gain = 736.219
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:02 ; elapsed = 00:02:25 . Memory (MB): peak = 1697.762 ; gain = 745.035
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:02 ; elapsed = 00:02:26 . Memory (MB): peak = 1697.762 ; gain = 745.035
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:06 ; elapsed = 00:02:29 . Memory (MB): peak = 1697.762 ; gain = 745.035
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:06 ; elapsed = 00:02:30 . Memory (MB): peak = 1697.762 ; gain = 745.035
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:08 ; elapsed = 00:02:31 . Memory (MB): peak = 1697.762 ; gain = 745.035
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:08 ; elapsed = 00:02:32 . Memory (MB): peak = 1697.762 ; gain = 745.035
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++-----------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name      | DSP Mapping     | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-----------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|resonator_bank   | C'+A*B          | 30     | 18     | 48     | -      | 44     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|resonator_bank   | A*B             | 30     | 18     | -      | -      | 42     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|audio_engine     | A''*B'          | 17     | 16     | -      | -      | 48     | 2    | 1    | -    | -    | -     | 0    | 0    | 
+|audio_engine     | PCIN>>17+A'*B'' | 16     | 18     | -      | -      | 48     | 1    | 2    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | D'-A*B          | 30     | 18     | -      | 25     | 0      | 0    | 0    | -    | 0    | 0     | 0    | 0    | 
+|collision_engine | PCIN+D'-A*B     | 30     | 18     | -      | 25     | 38     | 0    | 0    | -    | 0    | 0     | 0    | 0    | 
+|collision_engine | A*B             | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN>>17+A*B    | 30     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN>>17+A*B    | 30     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 18     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | C+A*B           | 30     | 18     | 48     | -      | 31     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 18     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN-(A*B)      | 30     | 18     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 18     | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN+A*B        | 30     | 18     | -      | -      | 34     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B'            | 17     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN>>17+A*B'   | 17     | 18     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A'*B            | 17     | 17     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN>>17+A'*B   | 17     | 17     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A'*B            | 30     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A'*B            | 17     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN>>17+A'*B   | 17     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 11     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A'*B            | 30     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A'*B            | 17     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN>>17+A'*B   | 17     | 18     | -      | -      | 48     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 11     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN-(A*B)      | 30     | 18     | -      | -      | 31     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | PCIN+A:B+C      | 0      | 1      | -      | -      | 35     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 11     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|collision_engine | A*B             | 30     | 11     | -      | -      | 32     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|renderer         | A*B             | 24     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-----------------+-----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |BUFG     |     2|
+|2     |CARRY4   |  3234|
+|3     |DSP48E1  |    37|
+|11    |LUT1     |  1072|
+|12    |LUT2     |  3857|
+|13    |LUT3     |  1811|
+|14    |LUT4     |   964|
+|15    |LUT5     |   441|
+|16    |LUT6     | 12971|
+|17    |MUXF7    |   490|
+|18    |MUXF8    |   236|
+|19    |RAM16X1S |    48|
+|20    |RAM64M   |   481|
+|21    |FDRE     |  5168|
+|22    |FDSE     |   101|
+|23    |IBUF     |     9|
+|24    |OBUF     |    15|
+|25    |OBUFT    |     1|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:08 ; elapsed = 00:02:32 . Memory (MB): peak = 1697.762 ; gain = 745.035
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 1 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:51 ; elapsed = 00:02:28 . Memory (MB): peak = 1697.762 ; gain = 635.383
+Synthesis Optimization Complete : Time (s): cpu = 00:01:09 ; elapsed = 00:02:34 . Memory (MB): peak = 1697.762 ; gain = 745.035
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.619 . Memory (MB): peak = 1713.594 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 4526 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 1720.285 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 529 instances were transformed.
+  RAM16X1S => RAM32X1S (RAMS32): 48 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 481 instances
+
+Synth Design complete | Checksum: 42200f61
+INFO: [Common 17-83] Releasing license: Synthesis
+252 Infos, 53 Warnings, 1 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:25 ; elapsed = 00:02:52 . Memory (MB): peak = 1720.285 ; gain = 1184.660
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.115 . Memory (MB): peak = 1720.285 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/tyler/Documents/Verilog/EC311-Final-Project/vivado.runs/synth_1/top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file top_utilization_synth.rpt -pb top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 13:56:19 2026...

@@ -1,7 +1,4 @@
-Running: xsim.dir/tb_single_particle_behav/xsimk.exe -simmode gui -wdb tb_single_particle_behav.wdb -simrunnum 0 -socket 52365
+Running: xsim.dir/tb_single_particle_behav/xsimk.exe -simmode gui -wdb tb_single_particle_behav.wdb -simrunnum 0 -socket 64343
 Design successfully loaded
-Design Loading Memory Usage: 9984 KB (Peak: 9984 KB)
-Design Loading CPU Usage: 46 ms
-Simulation completed
-Simulation Memory Usage: 19008 KB (Peak: 19008 KB)
-Simulation CPU Usage: 54546 ms
+Design Loading Memory Usage: 10060 KB (Peak: 10060 KB)
+Design Loading CPU Usage: 15 ms

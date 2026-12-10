@@ -6,4 +6,12 @@ Using 2 slave threads.
 Starting static elaboration
 Pass Through NonSizing Optimizer
 Completed static elaboration
-INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.seq_div
+Compiling module xil_defaultlib.seq_sqrt
+Compiling module xil_defaultlib.collision_engine_default
+Compiling module xil_defaultlib.tb_single_particle
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_single_particle_behav
