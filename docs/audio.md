@@ -14,10 +14,12 @@ The audio engine generates collision sounds procedurally to avoid memory costs o
 ## Top level module hierarchy
 ![alt text](topdiagram-updated.png)
 ## Resonator Simulink reference model
-The circuit implements a damped harmonic oscillator in discrete time using a recurrence relation.  
+The circuit implements a damped harmonic oscillator in discrete time using a recurrence relation.
+
 $$
 y[n] = c_1y[n-1] + c_2y[n-2] + gx[n-1]
-$$  
+$$
+
 ![alt text](resonator_bank.png)
 ## Resonator module datapath
 All computations are performed with fixed-point arithmetic.  
