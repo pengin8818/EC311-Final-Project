@@ -30,16 +30,16 @@ In this project, we are creating a simple particle simulation with reactive audi
 
 | Input | Function |
 |---|---|
-| Directional buttons | Move the cursor |
-| Center button (first press) | Set the starting point of an edge |
-| Center button (second press) | Set the endpoint of an edge |
-| Two center presses at the same position | Remove the most recently created edge |
-| SW0 | Enable continuous particle spawning |
-| SW1 | Reset particles and edges |
+| Directional buttons | Move cursor, hold to accelerate after 0.5 seconds |
+| Center button (first press) | Set starting point of an edge |
+| Center button (second press) | Set endpoint of an edge (max 64 edges) |
+| Center button (two presses at same position) | Remove most recently created edge |
+| SW0 (up) | Spawn particles at the cursor every 0.1 seconds (max 256 particles) |
+| SW1 (up) | Clear particles and edges, reset audio, disable spawning and edge creation |
+| CPU RESET (hold) | Shut off VGA display, pause physics, reset audio (does not reset particles and edges) |
 
 ## Project Outline
 
-* **FPGA Type:** Artix-7 FPGA Development Board
 * **Project Summary:** In this project, we are creating a simple particle simulation with reactive audio on an FPGA board using Verilog. The user will be able to use the up/down/left/right push buttons to move a cursor on the screen, which is displayed through the VGA output. Pressing the center button of the 5 push buttons will define the start pixel of an edge, and pressing again after moving the cursor will complete an edge. Particles begin spawning at the location of the cursor when the first switch is lifted up. Particles collide with created edges and the boundaries of the screen and bounce. Particles can also collide with one another.
 * **Screen Resolution:** $640 \times 480$
 * **Maximum Number of Particles:** $256\text{–}512$
@@ -271,7 +271,7 @@ AI assistance was used in the following areas:
 - Help with pulse width modulation implementation
 
 All mathematical derivations, IP core/hardware research, physical model research, and architecture was ultimately performed by humans.
-For audio, due to Vivado's waveform viewer being uninformative, sample data was exported to MATLAB to inspect audio.
+For the audio testbench, due to Vivado's waveform viewer being uninformative, sample data was exported to MATLAB to inspect.
 
 ## Additional Documentation
 
